@@ -12,7 +12,7 @@ public interface MultiStreamObserver {
     View onAuxStreamUnavailable();
     void onAuxStreamChanged(AuxStreamChangedEvent event);
 }
-```java
+```
 
 1. Provide a view to open an auxiliary stream
 When there is a new available auxiliary stream, such as a new participant join in the meeting, SDK will callback OnAuxStreamAvailable and the client should give SDK a view for rendering, and the AuxStreamOpenedEvent would be triggered indicating whether the stream is successfully opened.
@@ -36,7 +36,7 @@ public View onAuxStreamUnavailable() {
     // The result will be notified by AuxStreamClosedEvent.
     return null;
 }
-```java
+```
 
 3. Display the view of the auxiliary stream
 When an auxiliary stream is opened successfully or not, AuxStreamOpenedEvent will be triggered. On this event, the client can display the view of the auxiliary stream if the result is successful.
@@ -65,4 +65,4 @@ public void onAuxStreamChanged(AuxStreamChangedEvent event) {
         }
     } 
 }
-```java
+```
