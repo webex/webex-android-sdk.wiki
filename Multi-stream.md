@@ -1,11 +1,11 @@
-### What is Multi-stream?
+## What is Multi-stream?
 With multi-stream, you'll see the video of the most active participants in your meetings. You can open a certain number of auxiliary videos to display active participants. The most active speaker who is talking now will display on the main remote video view, and the other active speakers will display on the auxiliary video views.
 
 ![multi-stream-example](https://github.com/webex/webex-android-sdk-example/blob/master/docs/Screenshot_20180907-164030.png)
-### Typical Scenario
+## Typical Scenario
 In a meeting with more than two participants, if you want to see the active speaker along with other joined participants, you can use multi-stream to achieve it.
 
-### How to Use
+## How to Use
 In order to implement multi-stream, client should inherit from the multi-stream interface and implement it. The following is the main steps you should follow.
 ```java
 public interface MultiStreamObserver {
@@ -15,7 +15,7 @@ public interface MultiStreamObserver {
 }
 ```
 
-1. Provide a view to open an auxiliary stream
+### 1. Provide a view to open an auxiliary stream
 When there is a new available auxiliary stream, such as a new participant join in the meeting, SDK will callback OnAuxStreamAvailable and the client should give SDK a view for rendering, and the AuxStreamOpenedEvent would be triggered indicating whether the stream is successfully opened.
 ```java
 @Override
@@ -28,7 +28,7 @@ public View onAuxStreamAvailable() {
 }
 ```
 
-2. Provide a view to close the auxiliary stream
+### 2. Provide a view to close the auxiliary stream
 When there is an auxiliary stream unavailable, such as a participant left the meeting and the number of joined participants is smaller than the number of opened streams, SDK will callback OnAuxStreamUnAvailable and the client should give SDK a view handle which will be closed or if the given view handle is null, SDK will automatically close the last opened stream if needed.
 ```java
 @Override
@@ -39,10 +39,10 @@ public View onAuxStreamUnavailable() {
 }
 ```
 
-3. Display the view of the auxiliary stream
+### 3. Display the view of the auxiliary stream
 When an auxiliary stream is opened successfully or not, AuxStreamOpenedEvent will be triggered. On this event, the client can display the view of the auxiliary stream if the result is successful.
 
-4. Hide the view of the auxiliary stream
+### 4. Hide the view of the auxiliary stream
 When an auxiliary stream is closed successfully or not, AuxStreamClosedEvent will be triggered. On this event, the client can hide the view of the auxiliary stream if the result is successful.
 ```java
 @Override
