@@ -1,5 +1,5 @@
 ### What is Multi-stream?
-With multistreaming, you'll see the video of the most active participants in your meetings. You can open a certain number of auxiliary videos to display active participants. The most active speaker who is talking now will display on the main remote video view, and the other active speakers will display on the auxiliary video views.
+With multi-stream, you'll see the video of the most active participants in your meetings. You can open a certain number of auxiliary videos to display active participants. The most active speaker who is talking now will display on the main remote video view, and the other active speakers will display on the auxiliary video views.
 
 ### Typical Scenario
 In a meeting with more than two participants, if you want to see the active speaker along with other joined participants, you can use multi-stream to achieve it.
@@ -25,7 +25,7 @@ public View onAuxStreamAvailable() {
     mAuxStreamViewMap.put(auxStreamViewHolder.mediaRenderView, auxStreamViewHolder);
     return auxStreamViewHolder.mediaRenderView;
 }
-```java
+```
 
 2. Provide a view to close the auxiliary stream
 When there is an auxiliary stream unavailable, such as a participant left the meeting and the number of joined participants is smaller than the number of opened streams, SDK will callback OnAuxStreamUnAvailable and the client should give SDK a view handle which will be closed or if the given view handle is null, SDK will automatically close the last opened stream if needed.
