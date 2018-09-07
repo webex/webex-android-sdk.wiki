@@ -6,7 +6,7 @@ With multi-stream, you'll see the video of the most active participants in your 
 In a meeting with more than two participants, if you want to see the active speaker along with other joined participants, you can use multi-stream to achieve it.
 
 ## How to Use
-In order to implement multi-stream, client should inherit from the multi-stream interface and implement it. The following is the main steps you should follow.
+In order to implement multi-stream, client should inherit from the MultiStreamObserver interface and implement it. The following is the main steps you should follow.
 ```java
 public interface MultiStreamObserver {
     View onAuxStreamAvailable();
@@ -29,7 +29,7 @@ public View onAuxStreamAvailable() {
 ```
 
 ### 2. Provide a view to close the auxiliary stream
-When there is an auxiliary stream unavailable, such as a participant left the meeting and the number of joined participants is smaller than the number of opened streams, SDK will callback OnAuxStreamUnAvailable and the client should give SDK a view handle which will be closed or if the given view handle is null, SDK will automatically close the last opened stream if needed.
+When there is an auxiliary stream unavailable, such as a participant left the meeting and the number of joined participants is smaller than the number of opened streams, SDK will callback OnAuxStreamUnAvailable and the client should give SDK a view handle which will be closed or if the given view is null, SDK will automatically close the last opened stream if needed.
 ```java
 @Override
 public View onAuxStreamUnavailable() {
