@@ -5,6 +5,10 @@ With multi-stream, you'll see the video of the most active participants in your 
 ## Typical Scenario
 In a meeting with more than two participants, if you want to see the active speaker along with other joined participants, you can use multi-stream to achieve it.
 
+## Limitations
+* You can only open 4 auxiliary video streams at most.
+* You cannot specify a stream showing a participant, and which is only determined by the activity of the participants.
+
 ## How to Use
 In order to implement multi-stream, client should inherit from the MultiStreamObserver interface and implement it. The following is the main steps you should follow.
 ```java
