@@ -1,4 +1,4 @@
-After version 2.5.0, The SDK supports three types of video layouts (Single, Filmstrip and Grid) for the group call.
+Starting from version 2.5.0, The SDK supports three types of video layouts (Single, Filmstrip and Grid) for the group call.
 
 ```java
     public enum VideoLayout {
