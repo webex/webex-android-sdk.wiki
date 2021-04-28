@@ -1,5 +1,5 @@
 ## What is Multi-stream?
-With multi-stream, you'll see the video of the most active participants in your meetings. You can open a certain number of auxiliary videos to display active participants. The most active speaker who is talking now will display on the main remote video view, and the other active speakers will display on the auxiliary video views.
+With multi-stream, you'll see the video of the most active participants in your meetings. Each stream is referred to as an auxiliary stream. You can open a certain number of auxiliary videos to display active participants. The most active speaker who is talking now will display on the main remote video view, and the other active speakers will display on the auxiliary video views.
 
 ![multi-stream-example](https://github.com/webex/webex-android-sdk-example/blob/master/docs/Screenshot_20180907-164030.png)
 ## Typical Scenario
