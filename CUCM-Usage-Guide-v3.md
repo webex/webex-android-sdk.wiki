@@ -115,4 +115,4 @@ For example :
 
 ## CUCM CALL NOTIFICATIONS: 
 
-For CUCM incoming call notifications, please visit **TODO: LINK GOES HERE**
+For CUCM incoming call notifications, please visit [App Registration For Mobile SDK v3](https://github.com/webex/webex-android-sdk/wiki/App-Registration-for-Mobile-SDK-v3-)
