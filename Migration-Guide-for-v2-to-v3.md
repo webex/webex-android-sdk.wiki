@@ -10,7 +10,6 @@ The Cisco Webex Android SDK Version 3.0.0 is a major rewrite of version 2.x. It 
 - [Notes](#notes)
 - [Integration](#integration)
 - [Examples of transition](#examples-of-transition)
-- [In Progress APIs](#in-progress-apis)
 
 ## Advantages
 * Unified feature set: Meeting, Messaging, and CUCM calling.
