@@ -7,7 +7,7 @@ activeCall.startSharing(r -> Ln.d("startSharing result: " + r));
 NOTE:
 1. If the call is not in CONNECTED status or you have already shared screen in this call, the callback of startSharing() method will receive an error.
 2. At the first time of request to share screen, Android system will popup the following alert dialog to warn user the whole screen will be captured. Once the "Don't show again" box is checked, it will no longer be shown again. 
-![share-content-warning](https://github.com/webex/webex-android-sdk-example/blob/master/docs/image2018-3-21_17-23-57.png)
+![share-content-warning](https://github.com/webex/webex-android-sdk-example/blob/62d85196e8c1216d1841f9890318c8b8ea1554af/docs/image2018-3-21_17-23-57.png)
 
 ### Stop Sharing Screen
 ```java
