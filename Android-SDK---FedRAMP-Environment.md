@@ -22,7 +22,7 @@ https://github.com/googlesamples/android-testdpc
 2.	Follow the steps provided in the sample application and create work profile in your device.<br/><br/>
 <img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/DPC-app.png" width="40%" height="40%"><br/><br/>
 
-3.	To verify the work profile in installed in your device, you can use adb command from terminal: <b>adb shell pm list users</b>.<br/><br/>
+3.	To verify the work profile is installed in your device, you can use adb command from terminal: <b>adb shell pm list users</b>.<br/><br/>
 <img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/user-info.png" width="100%" height="100%">
 
 4.	Two users should be listed. You will get the user Info as shown above. It will contain the user ID which will be used for installing application in work profile. Here in example: “0” and “12” are the user-ids.
