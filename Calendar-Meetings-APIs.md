@@ -1,4 +1,5 @@
-This document describes the APIs of Calendar Meeting and their usage in SDK
+This document describes the APIs of Calendar Meeting and their usage in SDK. 
+### NOTE : Calendar APIs are not applicable for Guest Users
 
 ## List API
 
