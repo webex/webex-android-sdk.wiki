@@ -5,17 +5,17 @@ Virtual Background lets the user use a custom background for the video. Users ca
 ## None
 This is a default virtual background type. Setting this type removes the custom/blur background. This is equivalent to disabling virtual background. 
 
-<img src = "https://i.postimg.cc/MG4GtWdf/Screenshot-2021-10-07-at-9-02-15-AM.png" width="22%" height="23%">
+<img src = "https://github.com/webex/webex-android-sdk-example/blob/master/images/vbg_normal.png" width="22%" height="23%">
 
 ## Blur
 This blurs the background as shown in the image below. To remove this background, you need to set VirtualBackgroundType.NONE.
 
-<img src = "https://i.postimg.cc/SRmbf3Fz/Blur.png" width="22%" height="23%">
+<img src = "https://github.com/webex/webex-android-sdk-example/blob/master/images/vbg_blur.png" width="22%" height="23%">
 
 ## Custom
 This lets the user use their own custom image as background. To remove this background, you need to set VirtualBackgroundType.NONE.
 
-<img src = "https://i.postimg.cc/nVS3kNJb/Custom.png" width="22%" height="23%">
+<img src = "https://github.com/webex/webex-android-sdk-example/blob/master/images/vbg_custom.png" width="22%" height="23%">
 
 
 # Steps to use Virtual Background
