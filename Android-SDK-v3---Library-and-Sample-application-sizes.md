@@ -4,11 +4,11 @@ Android SDK v3.1+ comes with the support of 32 bit and 64-bit architecture for A
 
 | Architecture   |      Size      |
 |----------|:-------------:|
-| Universal |  203.7 MB |
-| arm64-v8a |    56 MB   |
-| armeabi-v7a | 44.5 MB |
-| x86_64 | 52.5 MB |
-| x86 | 51.1 MB |
+| Universal |  202.6 MB |
+| arm64-v8a |    55.7 MB   |
+| armeabi-v7a | 44.2 MB |
+| x86_64 | 52 MB |
+| x86 | 50.7 MB |
 
 ## Sample application - Kitchen Sink
 
@@ -27,11 +27,11 @@ splits {
 
 | APK   |      Size      |
 |----------|:-------------:|
-| Universal |  224.4 MB |
-| arm64-v8a |    69 MB   |
-| armeabi-v7a | 57 MB |
-| x86_64 | 65.4 MB |
-| x86 | 64 MB |
+| Universal |  220 MB |
+| arm64-v8a |    65.2 MB   |
+| armeabi-v7a | 53 MB |
+| x86_64 | 61.5 MB |
+| x86 | 60.1 MB |
 
 ## Google Play
 
