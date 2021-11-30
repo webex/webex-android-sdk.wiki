@@ -27,11 +27,11 @@ splits {
 
 | APK   |      Size      |
 |----------|:-------------:|
-| Universal |  220 MB |
-| arm64-v8a |    65.2 MB   |
-| armeabi-v7a | 53 MB |
-| x86_64 | 61.5 MB |
-| x86 | 60.1 MB |
+| Universal |  210 MB |
+| arm64-v8a |    62.2 MB   |
+| armeabi-v7a | 50.6 MB |
+| x86_64 | 58.7 MB |
+| x86 | 57.3 MB |
 
 ## Google Play
 
