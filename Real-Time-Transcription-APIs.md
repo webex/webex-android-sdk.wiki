@@ -19,7 +19,7 @@ Real-time transcription(RTT) can be received after enabling Webex Assistant(WXA)
     This API helps to check if user has the ability to enable or disable the Webex assistant. 
 
 <ul>
-<img src="images/can-control-wxa.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/can-control-wxa.gif">
 </ul>
 
 
@@ -32,7 +32,7 @@ Real-time transcription(RTT) can be received after enabling Webex Assistant(WXA)
     ```
     
 <ul>
-<img src="images/enable-wxa.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/enable-wxa.gif">
 </ul>
 
 4. Registering a transcription arrived listener 
@@ -47,5 +47,5 @@ Real-time transcription(RTT) can be received after enabling Webex Assistant(WXA)
     })
     ```
 <ul>
-<img src="images/transcriptions-list.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/transcriptions-list.gif">
 </ul>
