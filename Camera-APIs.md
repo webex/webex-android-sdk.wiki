@@ -1,6 +1,8 @@
 # Why do we need Camera APIs?
 These APIs let the user play around with the system camera of the device. Users can manipulate the exposure values, set zoom factor, use the camera flash, and much more.
 
+## NOTE: This feature is only available after sdk-version 3.3.0-SNAPSHOT
+
 # Camera APIs
 ## 1. setCameraTorchMode(mode: TorchMode)
 This API lets the user enable, disable or auto-enable the camera torch of the phone. This API only works with the rear camera of the device.
