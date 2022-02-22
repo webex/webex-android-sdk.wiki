@@ -1,5 +1,12 @@
 ## What is Multi-stream?
-With multi-stream, you'll see the video of the most active participants in your meetings. You can open a certain number of video streams to display active participants. The most active speaker who is currently talking now will be displayed on the main remote video view, and the other active speakers will be displayed on the video views.
+With multi-stream, you'll see the video of the most active participants in your meetings.
+
+* Stream order will be allocated in the order of joining the meeting.
+* If the joined participant count goes above 6 (self + remote + aux streams), they will get into the queue and will not be allocated to any of the available streams as our limit is reached.
+* If some one from the queue will speak he will get into the allocated stream and will replace the stream who is less active in the meeting.
+* If some one from the allocated stream leaves the meeting, the random participant from the queue will replace the stream.
+* The [Active Speaker API](https://webex.github.io/webex-android-sdk/com.ciscowebex.androidsdk.phone/-call-membership/is-active-speaker.html) can be used to check if the participant is active speaker.
+* The [ActiveSpeakerChangedEvent](https://webex.github.io/webex-android-sdk/com.ciscowebex.androidsdk.phone/-call-observer/-active-speaker-changed-event/index.html) is triggered if active speaker changes.
 
 <ul>
 <img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/multistream.png" width="50%" height="50%">
