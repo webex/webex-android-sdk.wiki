@@ -3,6 +3,7 @@ Media Quality Indicator can be received after registering callback on call/Meeti
 
 The API provides an indication of network status and other information related to the user device, for an ongoing call. Network status includes poor uplink, poor downlink, network lost and good network.
 
+**NOTE: This feature is only available after sdk-version 3.4.0-SNAPSHOT**
 # Media Quality Indicator API Examples
 1. Registering a onMediaQualityInfoChanged listener 
 ```kotlin
