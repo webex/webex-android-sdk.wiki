@@ -1,5 +1,5 @@
 # Media Quality Indicator
-Media Quality Indicator can be received after registering callback on call/Meeting. These api's are available from v3.4.0 onwards
+Media Quality Indicator can be received after registering callback on call/Meeting. 
 
 The API provides an indication of network status and other information related to the user device, for an ongoing call. Network status includes poor uplink, poor downlink, network lost and good network.
 
