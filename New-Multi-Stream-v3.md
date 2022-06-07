@@ -14,7 +14,7 @@ With multi-stream, you'll see the video of the most active participants in your 
 * The [ActiveSpeakerChangedEvent](https://webex.github.io/webex-android-sdk/com.ciscowebex.androidsdk.phone/-call-observer/-active-speaker-changed-event/index.html) is triggered if active speaker changes.
 
 <ul>
-<img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/multistreamNew.png" width="50%" height="50%">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/multiStreamNew.png" width="50%" height="50%">
 </ul>
 
 ## Typical Scenario
