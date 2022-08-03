@@ -25,7 +25,7 @@ For example :
     class HomeActivity : WebexUCLoginDelegate {
         // Callbacks
         override fun onUCLoggedIn() {
-            // cucm login attempt was successful
+            // CUCM login attempt was successful
         }
 
         override fun onUCLoginFailed() {
@@ -57,7 +57,7 @@ For example :
     }
     ```
 
-4. Once you're successfully logged in, You can start making calls as usual using either a PSTN numner or a sip uri using the regular `webex.phone.dial()` api e.g:
+4. Once you're successfully logged in, You can start making calls as usual using either a PSTN number or a sip uri using the regular `webex.phone.dial()` api e.g:
     ```kotlin 
     val mediaOption = MediaOption.audioOnly()
     webex.phone.dial("+1800123456", mediaOption, CompletionHandler { result ->
