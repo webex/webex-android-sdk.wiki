@@ -34,7 +34,7 @@ For example :
 
         override fun showUCSSOLoginView(ssoUrl: String) {
             // If your CUCM server supports SSO based sign in, you'll need to open a webview using `UCSSOWebViewAuthenticator.launchWebView` helper like below
-            UCSSOWebViewAuthenticator.launchWebView(webviewInstance, it.second, CompletionHandler { result ->
+            UCSSOWebViewAuthenticator.launchWebView(webviewInstance, ssoUrl, CompletionHandler { result ->
                 if (result.isSuccessful) {
                     // CUCM login attempt was successful
                 } else {
