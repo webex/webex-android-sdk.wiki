@@ -25,12 +25,12 @@
 * [Multiparty video view layout for group call](https://github.com/webex/webex-android-sdk/wiki/Multiparty-video-view-layout-for-group-call)
 
 ### Screen Sharing
-* [Sharing Screen](https://github.com/webex/webex-android-sdk/wiki/Sharing-screen)
-* [Set different views layout for screen sharing](https://github.com/webex/webex-android-sdk/wiki/Set-different-views-layout-for-screen-sharing)
+* [Screen Sharing](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing)
+* [Screen Sharing Set View](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing-Set-View)
 
 ### Meeting Enhancements
 * [Calendar Meetings APIs](https://github.com/webex/webex-android-sdk/wiki/Calendar-Meetings-APIs)
-* [Lobby feature for the meetings](https://github.com/webex/webex-android-sdk/wiki/Lobby-feature-for-the-meetings)
+* [Wait in Lobby](https://github.com/webex/webex-android-sdk/wiki/Wait-in-Lobby)
 * [Media Quality Indicator](https://github.com/webex/webex-android-sdk/wiki/Media-Quality-Indicator)
 * [Virtual Background](https://github.com/webex/webex-android-sdk/wiki/Virtual-Background)
-* [Real Time Transcription APIs](https://github.com/webex/webex-android-sdk/wiki/Real-Time-Transcription-APIs)
+* [Real Time Transcription](https://github.com/webex/webex-android-sdk/wiki/Real-Time-Transcription)
