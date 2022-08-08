@@ -29,7 +29,7 @@
 * [Screen Sharing Set View](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing-Set-View)
 
 ### Meeting Enhancements
-* [Calendar Meetings APIs](https://github.com/webex/webex-android-sdk/wiki/Calendar-Meetings-APIs)
+* [Scheduled Calendar Meetings](https://github.com/webex/webex-android-sdk/wiki/Scheduled-Calendar-Meetings)
 * [Wait in Lobby](https://github.com/webex/webex-android-sdk/wiki/Wait-in-Lobby)
 * [Media Quality Indicator](https://github.com/webex/webex-android-sdk/wiki/Media-Quality-Indicator)
 * [Virtual Background](https://github.com/webex/webex-android-sdk/wiki/Virtual-Background)
