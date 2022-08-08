@@ -12,10 +12,10 @@
 * [CUCM Usage Guide](https://github.com/webex/webex-android-sdk/wiki/CUCM-Usage-Guide)
 
 ### Meeting APIs
-* [Place a group call](https://github.com/webex/webex-android-sdk/wiki/Place-a-group-call)
+* [Group Call](https://github.com/webex/webex-android-sdk/wiki/Group-Call)
 * [Composite Stream Video Layouts](https://github.com/webex/webex-android-sdk/wiki/Composite-Stream-Video-Layouts)
-* [Set audio output mode](https://github.com/webex/webex-android-sdk/wiki/Set-audio-output-mode)
-* [Set bandwidth for the app](https://github.com/webex/webex-android-sdk/wiki/Set-bandwidth-for-the-app)
+* [Set Audio Output Mode](https://github.com/webex/webex-android-sdk/wiki/Set-Audio-Output-Mode)
+* [Set Bandwidth for App](https://github.com/webex/webex-android-sdk/wiki/Set-Bandwidth-for-App)
 * [Camera APIs](https://github.com/webex/webex-android-sdk/wiki/Camera-APIs)
 * [1080p Resolution Support](https://github.com/webex/webex-android-sdk/wiki/1080p-Resolution-Support)
 
