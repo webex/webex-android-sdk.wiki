@@ -13,6 +13,7 @@
 
 ### Meeting APIs
 * [Place a group call](https://github.com/webex/webex-android-sdk/wiki/Place-a-group-call)
+* [Composite Stream Video Layouts](https://github.com/webex/webex-android-sdk/wiki/Composite-Stream-Video-Layouts)
 * [Set audio output mode](https://github.com/webex/webex-android-sdk/wiki/Set-audio-output-mode)
 * [Set bandwidth for the app](https://github.com/webex/webex-android-sdk/wiki/Set-bandwidth-for-the-app)
 * [Camera APIs](https://github.com/webex/webex-android-sdk/wiki/Camera-APIs)
@@ -22,7 +23,6 @@
 * [Multi Stream in SDK 2.8 Using Aux Streams](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream-in-SDK-2.8-Using-Aux-Streams)
 * [Multi Stream in SDK 3.0 Using Aux Streams](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream-in-SDK-3.0-Using-Aux-Streams)
 * [Multi Stream in SDK 3.5 Using Categories](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream-in-SDK-3.5-Using-Categories)
-* [Composite Stream Video Layouts](https://github.com/webex/webex-android-sdk/wiki/Composite-Stream-Video-Layouts)
 
 ### Screen Sharing
 * [Screen Sharing](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing)
