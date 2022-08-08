@@ -1,4 +1,4 @@
-Using the Cisco Webex Android SDK v3, you can make, receive, transfer and merge CUCM calls.
+Using the Cisco Webex Android SDK 3.0+, you can make, receive, transfer and merge CUCM calls.
 
 ## Usage
 
