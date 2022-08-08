@@ -1,4 +1,4 @@
-### App Registration for Mobile SDK v3+
+### App Registration for Mobile SDK 3.x
 #### For SDK v3.0.0 onwards, you are required to register your Apps on the developer portal to obtain the correct clientId and clientSecret with the required scopes by following this guide.
 
 1. Visit [https://developer.webex.com/my-apps/new/integration](https://developer.webex.com/my-apps/new/integration)
