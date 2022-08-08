@@ -1,5 +1,4 @@
-# Real Time Transcription
-Real-time transcription(RTT) can be received after enabling Webex Assistant(WXA) by the host of the meeting. The WXA can be enabled or disabled before or during a Webex meeting. By using RTT APIs users can enable or disable the WXA and can see the transcriptions during a meeting.
+Real-time transcription (RTT) can be received after enabling Webex Assistant(WXA) by the host of the meeting. The WXA can be enabled or disabled before or during a Webex meeting. By using RTT APIs users can enable or disable the WXA and can see the transcriptions during a meeting.
 
 ## NOTE: This feature is only available after sdk-version 3.3.0-SNAPSHOT
 
