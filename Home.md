@@ -16,7 +16,7 @@
 * [Composite Stream Video Layouts](https://github.com/webex/webex-android-sdk/wiki/Composite-Stream-Video-Layouts)
 * [Set Audio Output Mode](https://github.com/webex/webex-android-sdk/wiki/Set-Audio-Output-Mode)
 * [Set Bandwidth for App](https://github.com/webex/webex-android-sdk/wiki/Set-Bandwidth-for-App)
-* [Camera APIs](https://github.com/webex/webex-android-sdk/wiki/Camera-APIs)
+* [Advanced Camera APIs](https://github.com/webex/webex-android-sdk/wiki/Advanced-Camera-APIs)
 * [1080p Resolution Support](https://github.com/webex/webex-android-sdk/wiki/1080p-Resolution-Support)
 
 ### Multi Stream Support
