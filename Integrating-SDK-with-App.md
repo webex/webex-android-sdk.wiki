@@ -3,7 +3,7 @@
 * FedRAMP(Federal Risk and Authorization Management Program) support is from 3.1 onwards.
 * Currently all resource ids that are exposed from the SDK are barebones GUIDs. You cannot directly use these ids to make calls to `webexapis.com`. You'll need to call `Webex.base64Encode(type: ResourceType, resource: String, handler: CompletionHandler<String>)` to get a base64 encoded resource. However, you're free to interchange between base64 encoded resource ids and barebones GUID while providing them as input to the SDK APIs.
 * You can add `android:extractNativeLibs="true"` inside your `<application>` tag in your Manifest file to reduce the generated apk size.
-* You can split the application APKs based on architecture for individual distribution. To get details of each architecture library and sample application sizes please visit [here](https://github.com/webex/webex-android-sdk/wiki/Android-SDK-v3---Library-and-Sample-application-sizes)
+* You can split the application APKs based on architecture for individual distribution. To get details of each architecture library and sample application sizes please visit [here](https://github.com/webex/webex-android-sdk/wiki/Android-SDK-3.x-Library-Size-and-Sample-Application-Size)
 * The `Webex.initialize` method should be called before invoking any other api.
 
 ## Integration
