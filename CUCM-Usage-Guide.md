@@ -1,8 +1,15 @@
 Using the Cisco Webex Android SDK 3.0+, you can make, receive, transfer and merge CUCM calls.
 
+To get started developer need to first login to CUCM and then wait for Phone Services to get connected, once both steps are successful, you are good to start enjoying features of CUCM.
+
 ## Usage
 
-1. Check if you're already logged into CUCM
+1. Start the UC Services 
+    ```kotlin
+    webex.startUCServices()
+    ```
+
+2. Check if you're already logged into CUCM
     ```kotlin
     val isUCLoggedIn = webex.isUCLoggedIn()
     if(isUCLoggedIn) {
@@ -12,13 +19,13 @@ Using the Cisco Webex Android SDK 3.0+, you can make, receive, transfer and merg
     }
     ```
 
-2. If you're not logged in, you can start the login process by providing the UC domain/server Url from the user and invoking the below method. Note: Provide only either a domain or a server, but not both.
+3. If you're not logged in, you can start the login process by providing the UC domain/server Url from the user and invoking the below method. Note: Provide only either a domain or a server, but not both.
 
     ```kotlin
     webex.setUCDomainServerUrl(ucDomain = "cucm.example.com", serverUrl = "cucmserver.example.com")
     ```
 
-3. Webex SDK exposes an interface called WebexUCLoginDelegate. Developers should implement this interface to listen to async CUCM callbacks like login status change, server connection status change, etc.
+4. Webex SDK exposes an interface called WebexUCLoginDelegate. Developers should implement this interface to listen to async CUCM callbacks like login status change, server connection status change, etc.
 For example :
     ```kotlin
     class HomeActivity : WebexUCLoginDelegate {
@@ -31,7 +38,7 @@ For example :
             // CUCM login attempt failed
         }
 
-        override fun showUCSSOLoginView(ssoUrl: String) {
+        override fun loadUCSSOViewInBackground(ssoUrl: String) {
             // If your CUCM server supports SSO based sign in, you'll need to open a webview using `UCSSOWebViewAuthenticator.launchWebView` helper like below
             UCSSOWebViewAuthenticator.launchWebView(webviewInstance, ssoUrl, CompletionHandler { result ->
                 if (result.isSuccessful) {
@@ -48,15 +55,41 @@ For example :
             webex.setCUCMCredential(username = "user@example.com", password = "SuperSecret")
         }
 
+        override fun onUCSSOLoginFailed(failureReason: UCSSOFailureReason) {
+            // If the SSO login failed due to reason like session expiry, you'll need to re-login using `webex.retryUCSSOLogin` like below 
+            webex.retryUCSSOLogin()
+        }
+
+        override fun showUCSSOBrowser() {
+            // Show the webview
+        }
+
+        override fun hideUCSSOBrowser() {
+            // Hide the webview
+        }
+
         override fun onUCServerConnectionStateChanged(status: UCLoginServerConnectionStatus, failureReason: PhoneServiceRegistrationFailureReason) {
             if (status == UCLoginServerConnectionStatus.Connected) {
-                // CUCM server connection success
+                // CUCM server connection success. Once connected you can start making/receiving calls
             }
         }
     }
     ```
 
-4. Once you're successfully logged in, You can start making calls as usual using either a PSTN number or a sip uri using the regular `webex.phone.dial()` api e.g:
+5. (Optional) If `onUCServerConnectionStateChanged` callback is triggered with failureReason equal to `PhoneServiceRegistrationFailureReason.RegisteredElsewhere` then you can force register the cucm server on current device by calling the below api
+    ```kotlin
+    webex.forceRegisterPhoneServices()
+    ```
+
+6. Check if you're connected to CUCM server 
+    ```kotlin
+    val status = webex.getUCServerConnectionStatus()
+    if (status == UCLoginServerConnectionStatus.Connected) {
+        // You're successfully connected to a CUCM server
+    }
+    ```
+
+7. Once you're successfully connected, You can start making calls as usual using either a PSTN number or a sip uri using the regular `webex.phone.dial()` api e.g:
     ```kotlin 
     val mediaOption = MediaOption.audioOnly()
     webex.phone.dial("+1800123456", mediaOption, CompletionHandler { result ->
@@ -68,7 +101,7 @@ For example :
     })
     ```
 
-5. Once you have an instance of a CUCM call object, you can perform actions like transfer or merge with another call. But before that, you need first hold the current ongoing call and then associate the call with a new call. The `Call` interface provides method `holdCall` and `startAssociatedCall` for holding the current call and for associating with a new call respectively.
+8. Once you have an instance of a CUCM call object, you can perform actions like transfer or merge with another call. But before that, you need first hold the current ongoing call and then associate the call with a new call. The `Call` interface provides method `holdCall` and `startAssociatedCall` for holding the current call and for associating with a new call respectively.
     ```kotlin
     // Hold current ongoing call before associating to another call
     call?.holdCall(true)
@@ -84,7 +117,7 @@ For example :
         })
     ```        
 
-6. Merge current call with a new call
+9. Merge current call with a new call
     ```kotlin
     // Hold current ongoing call before associating to another call
     call?.holdCall(true)
@@ -101,7 +134,7 @@ For example :
     })
     ```
 
-7. To log out from CUCM services, you have to log out from Webex services itself. Call the `deauthorize` method of the `Authenticator` class and pass in a completion handler object.
+10. To log out from CUCM services, you have to log out from Webex services itself. Call the `deauthorize` method of the `Authenticator` class and pass in a completion handler object.
     ```kotlin
     webex.authenticator?.deauthorize(CompletionHandler { result ->
         if (result.isSuccessful) {
@@ -111,6 +144,16 @@ For example :
         }
     })
     ```
+
+**NOTE** : In case SSO login is in process and user cancels the login flow (For e.g. by clicking back button when SSO browser is displayed), then we should cancel the SSO flow by calling the below api:
+    ```kotlin
+    webex.ucCancelSSOLogin()
+    ```
+
+## FLOW CHART FOR CUCM LOGIN :
+<ul>
+<img src="https://github.com/webex/webex-android-sdk-example/raw/master/images/uc_login_flow.png" width="100%" height="60%">
+</ul>
 
 ## CUCM CALL NOTIFICATIONS: 
 
