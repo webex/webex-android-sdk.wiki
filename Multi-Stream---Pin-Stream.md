@@ -15,7 +15,7 @@ With the pin stream feature, you can pin any participant in the meeting and that
 In a meeting with more than two participants, if you want to see the active speaker along with other joined participants, you can use multi-stream to achieve it.
 
 ## How to Use 
-This is the continuation of [New Multi Stream v3](https://github.com/webex/webex-ios-sdk/wiki/MultiStream-v3.x-New) wiki page.
+This is the continuation of [Multi Stream in SDK 3.5 Using Categories](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream-in-SDK-3.5-Using-Categories) wiki page.
 
 ### 1. setMediaStreamCategoryC
 If a pinned stream for the participant with participantId already exists, update the stream with the specified parameters. Otherwise, add a pinned stream for this participantId.
