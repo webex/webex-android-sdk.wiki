@@ -21,24 +21,24 @@ This is the continuation of [Multi Stream in SDK 3.5 Using Categories](https://g
 If a pinned stream for the participant with participantId already exists, update the stream with the specified parameters. Otherwise, add a pinned stream for this participantId.
 
 
-```swift
+```kotlin
     fun setMediaStreamCategoryC(participantId: String, quality: MediaStreamQuality)
 ```
 
- ```swift
- enum MediaStreamQuality {
-     case Undefined
-     case LD  // 180p
-     case SD  // 360p
-     case HD  // 720p
-     case FHD // 1080p
- }
+ ```kotlin
+enum class MediaStreamQuality {
+    Undefined,
+    LD,  // 180p
+    SD,  // 360p
+    HD,  // 720p
+    FHD // 1080p
+}
 ```
 ### 2. removeMediaStreamCategoryC
 Remove the stream of pinned participant.
 
 
-```swift
+```kotlin
     fun removeMediaStreamCategoryC(participantId: String)
 ```
 
@@ -46,28 +46,25 @@ Remove the stream of pinned participant.
  Return True if the pinning is supported for the media streams.
 
 
-```swift
-    var isMediaStreamsPinningSupported : Boolean
+```kotlin
+    fun isMediaStreamsPinningSupported() : Boolean
 ```
 
 ### 4. OnMediaStreamInfoChanged Listener
 We support different event types - ```MediaStreamChangeEventType```. If any of the types changes concerning the stream, the event will get triggered. 
 
-```swift
- enum MediaStreamChangeEventType {
-    case Size
-    case Membership
-    case Video
-    case Audio
-    case PinState
+```kotlin
+enum class MediaStreamChangeEventType {
+    Size,
+    Membership,
+    Video,
+    Audio,
+    PinState
 }
 ```
 
 The client can register the info change listener to receive the event change.
 
-```swift
-/stream.setOnMediaStreamInfoChanged { type, info in
-                    //type: MediaStreamChangeEventType
-                    //info: MediaStreamChangeEventInfo
-                }
+```kotlin
+    fun setOnMediaStreamInfoChanged(listener: (type: MediaStreamChangeEventType, info: MediaStreamChangeEventInfo) -> Unit)
 ```
