@@ -33,3 +33,30 @@ The number and size of files is currently hard-coded below and start at zero (e.
 private static final int  MAX_DEBUG_LOG_FILES = 5;
 private static final int  MAX_RELEASE_LOG_FILES = 5;
 protected static final long MAX_LOG_FILE_SIZE = 20 * 1024 * 1024; // 20MB file size
+```
+
+# Getting logs from the device via ADB
+
+* Enable developer options in the android device. Go to Settings->About phone Tap on "Build number" repeatedly. A notification would popup when "Developer options" menu is enabled. These instructions can vary device to device. Please refer to manufacturer's manual for device specific instructions
+
+* Go to "Developer options" menu and enable "USB debugging".
+
+* Download adb tool from android developer [website](https://developer.android.com/studio/releases/platform-tools)
+
+* Find the ip address of android device from Network settings
+
+* Execute below command from terminal
+
+```
+<adb executable path> connect <ip of android device>
+
+eg: adb connect 192.168.1.11
+```
+* Click allow debugging if prompted on android device
+
+* Once connected use below command to get the logs from the device
+```
+adb pull /sdcard/Android/data/com.cisco.sdk_android 
+```
+
+Note: Both PC and android device needs to be in same network. Disconnect from VPN before connecting via ADB
