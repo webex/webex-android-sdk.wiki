@@ -22,7 +22,7 @@ If a pinned stream for the participant with participantId already exists, update
 
 
 ```kotlin
-    fun setMediaStreamCategoryC(participantId: String, quality: MediaStreamQuality)
+fun setMediaStreamCategoryC(participantId: String, quality: MediaStreamQuality)
 ```
 
  ```kotlin
@@ -39,7 +39,7 @@ Remove the stream of pinned participant.
 
 
 ```kotlin
-    fun removeMediaStreamCategoryC(participantId: String)
+fun removeMediaStreamCategoryC(participantId: String)
 ```
 
 ### 3. isMediaStreamsPinningSupported
@@ -47,7 +47,7 @@ Remove the stream of pinned participant.
 
 
 ```kotlin
-    fun isMediaStreamsPinningSupported() : Boolean
+fun isMediaStreamsPinningSupported() : Boolean
 ```
 
 ### 4. OnMediaStreamInfoChanged Listener
@@ -66,5 +66,5 @@ enum class MediaStreamChangeEventType {
 The client can register the info change listener to receive the event change.
 
 ```kotlin
-    fun setOnMediaStreamInfoChanged(listener: (type: MediaStreamChangeEventType, info: MediaStreamChangeEventInfo) -> Unit)
+fun setOnMediaStreamInfoChanged(listener: (type: MediaStreamChangeEventType, info: MediaStreamChangeEventInfo) -> Unit)
 ```
