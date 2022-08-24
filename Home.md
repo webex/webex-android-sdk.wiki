@@ -25,7 +25,7 @@
 * [Multi Stream in SDK 2.8 Using Aux Streams](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream-in-SDK-2.8-Using-Aux-Streams)
 * [Multi Stream in SDK 3.0 Using Aux Streams](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream-in-SDK-3.0-Using-Aux-Streams)
 * [Multi Stream in SDK 3.5 Using Categories](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream-in-SDK-3.5-Using-Categories)
-* [Multi Stream Video Pinning](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream---Pin-Stream)
+* [Multi Stream in SDK 3.6 For Video Pinning](https://github.com/webex/webex-android-sdk/wiki/Multi-Stream---Pin-Stream)
 
 ### Screen Sharing
 * [Screen Sharing](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing)
