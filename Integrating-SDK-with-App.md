@@ -39,6 +39,6 @@
 
         ```
         dependencies {
-            implementation 'com.ciscowebex:androidsdk:3.5.0'
+            implementation 'com.ciscowebex:androidsdk:3.7.0'
         }
         ```
