@@ -21,7 +21,7 @@
       ```
 3. Add the following dependency in module level Gradle file and press sync-now
    ```
-   implementation files('libs/WebexSDK.aar')
+   implementation files('libs/sdk-release.aar')
    ```
 ### Option 2
 
