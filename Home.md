@@ -38,3 +38,4 @@
 * [Media Quality Indicator](https://github.com/webex/webex-android-sdk/wiki/Media-Quality-Indicator)
 * [Virtual Background](https://github.com/webex/webex-android-sdk/wiki/Virtual-Background)
 * [Real Time Transcription](https://github.com/webex/webex-android-sdk/wiki/Real-Time-Transcription)
+* [Breakout Sessions](https://github.com/webex/webex-android-sdk/wiki/Breakout-Sessions)
