@@ -1,14 +1,14 @@
 ## SDK Library
 
-Android SDK v3.1+ comes with the support of 32 bit and 64-bit architecture for ARM and Intel processors.
+Android SDK v3.1+ comes with the support of 32 bit and 64-bit architecture for ARM and Intel processors. The size for v3.7 is
 
 | Architecture   |      Size      |
 |----------|:-------------:|
-| Universal |  202.6 MB |
-| arm64-v8a |    55.7 MB   |
-| armeabi-v7a | 44.2 MB |
-| x86_64 | 52 MB |
-| x86 | 50.7 MB |
+| Universal |  214 MB |
+| arm64-v8a |    53.3 MB   |
+| armeabi-v7a | 49.8 MB |
+| x86_64 | 55.2 MB |
+| x86 | 54.8 MB |
 
 ## Sample application - Kitchen Sink
 
@@ -27,11 +27,11 @@ splits {
 
 | APK   |      Size      |
 |----------|:-------------:|
-| Universal |  210 MB |
-| arm64-v8a |    62.2 MB   |
-| armeabi-v7a | 50.6 MB |
-| x86_64 | 58.7 MB |
-| x86 | 57.3 MB |
+| Universal |  217 MB |
+| arm64-v8a |    57.1 MB   |
+| armeabi-v7a | 53.5 MB |
+| x86_64 | 59 MB |
+| x86 | 58.6 MB |
 
 ## Google Play
 
