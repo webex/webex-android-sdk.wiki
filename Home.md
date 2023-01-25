@@ -13,7 +13,7 @@
 
 ### Calling Support
 * [CUCM Usage Guide](https://github.com/webex/webex-android-sdk/wiki/CUCM-Usage-Guide)
-* [WebexCalling Usage Guide](https://github.com/webex/webex-android-sdk/wiki/WebexCalling-Usage-Guide)
+* [Webex Calling Usage Guide](https://github.com/webex/webex-android-sdk/wiki/Webex-Calling-Usage-Guide)
 
 ### Meeting APIs
 * [Group Call](https://github.com/webex/webex-android-sdk/wiki/Group-Call)
