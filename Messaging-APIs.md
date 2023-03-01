@@ -49,7 +49,8 @@ webex.spaces.setOnSpaceSyncingStatusChangedListener( CompletionHandler { result-
     }
 }
 ```
-<img width="882" alt="Screenshot 2023-03-01 at 2 26 24 PM" src="https://user-images.githubusercontent.com/111949686/222091264-58fcacc0-ad04-4a07-af62-d23d094b07ab.png">
+<img width="906" alt="Screenshot 2023-03-01 at 3 25 52 PM" src="https://user-images.githubusercontent.com/111949686/222105997-26a4bd94-2b10-4453-9ea2-748c66cc4c1e.png">
+
 
 ## Get Message
 API to get a message object by corresponding message ID. ```messageId``` represents the ID of a message
