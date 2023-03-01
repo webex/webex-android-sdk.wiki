@@ -1,6 +1,6 @@
 ### App Bootstrap
 * [Integrating SDK with App](https://github.com/webex/webex-android-sdk/wiki/Integrating-SDK-with-App)
-* [Basic Usage Guide](https://github.com/webex/webex-ios-sdk/wiki/Basic-Usage)
+* [Basic Usage Guide](https://github.com/webex/webex-android-sdk/wiki/Basic-Usage)
 * [ProGuard Settings for Android SDK 2.x](https://github.com/webex/webex-android-sdk/wiki/ProGuard-Settings-for-Android-SDK-2.x)
 * [Migration Guide from SDK 2.x to 3.x](https://github.com/webex/webex-android-sdk/wiki/Migration-Guide-from-SDK-2.x-to-3.x)
 * [App Registration for Mobile SDK 3.x](https://github.com/webex/webex-android-sdk/wiki/App-Registration-for-Mobile-SDK-3.x)
@@ -10,6 +10,9 @@
 
 ### FedRAMP Support
 * [Android SDK FedRAMP Environment](https://github.com/webex/webex-android-sdk/wiki/Android-SDK---FedRAMP-Environment)
+
+### Messaging Support
+* [Messaging Guide](https://github.com/webex/webex-android-sdk/wiki/Messaging-APIs)
 
 ### Calling Support
 * [CUCM Usage Guide](https://github.com/webex/webex-android-sdk/wiki/CUCM-Usage-Guide)
