@@ -37,7 +37,7 @@ Before making any API calls on the spaces or using spaceId for loading messages 
 webex.spaces.isSpacesSyncCompleted 
     
 // The callback handler for when syncing status for spaces changes.
-webex.spaces.setOnSyncingSpacesStatusChangedListener( CompletionHandler { result->
+webex.spaces.setOnSpaceSyncingStatusChangedListener( CompletionHandler { result->
     if(result.isSuccessful){
         //result.data gives the sync status
         if(result.data){
