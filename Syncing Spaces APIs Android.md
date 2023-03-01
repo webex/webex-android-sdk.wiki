@@ -12,7 +12,7 @@ Syncing Spaces API's can be used to show loading indicator or wait till syncing 
     }
     ```
 
-2. Registering a setOnSyncingSpacesStatusChangedListener
+2. Registering a setOnSpaceSyncingStatusChangedListener
 
     ```kotlin
     webex.spaces.setOnSpaceSyncingStatusChangedListener( CompletionHandler { result->
