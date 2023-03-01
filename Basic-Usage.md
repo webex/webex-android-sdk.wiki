@@ -29,8 +29,10 @@ Here are some examples of how to use the Android SDK in your app.
                         //Handle the error
                     }else{
                         //Authorization Successful
-                        webex.SpaceClient.onInitialSpacesSyncCompleted = {
-                            print("Spaces initial sync successful")
+                        webex.spaces.setOnInitialSpacesSyncCompletedListener( CompletionHandler { result->
+                            if(result.isSuccessful){
+                               //Initial Sync successful
+                            } 
                         }
                     }
                 })
@@ -53,8 +55,10 @@ Here are some examples of how to use the Android SDK in your app.
                         //Handle the error
                     }else{
                         //Authorization Successful
-                        webex.SpaceClient.onInitialSpacesSyncCompleted = {
-                            print("Spaces initial sync successful")
+                        webex.spaces.setOnInitialSpacesSyncCompletedListener( CompletionHandler { result->
+                            if(result.isSuccessful){
+                                //Initial Sync successful
+                            } 
                         }
                     }
                 })
@@ -78,8 +82,10 @@ Here are some examples of how to use the Android SDK in your app.
                         //Handle the error
                     }else{
                         //Authorization successful
-                        webex.SpaceClient.onInitialSpacesSyncCompleted = {
-                            print("Spaces initial sync successful")
+                        webex.spaces.setOnInitialSpacesSyncCompletedListener( CompletionHandler { result->
+                            if(result.isSuccessful){
+                                ///Initial Sync successful
+                            } 
                         }
                     }
                 })

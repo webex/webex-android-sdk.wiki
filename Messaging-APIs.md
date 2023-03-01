@@ -34,13 +34,20 @@ Before making any API calls on the spaces or using spaceId for loading messages 
 // Denotes if syncing latest conversations to local data warehouse is complete.
 // returns true if Spaces Sync is completed
 // returns false if Spaces Sync is InProgress
-webex.SpaceClient.isSpacesSyncCompleted 
+webex.spaces.isSpacesSyncCompleted 
     
 // The callback handler for when syncing status for spaces changes.
-webex.SpaceClient.onSyncingSpacesStatusChanged = { isSpacesSyncInProgress in
-    // isSpacesSyncInProgress will be true if Spaces Sync is InProgress
-    // isSpacesSyncInProgress will be false if Spaces Sync is completed
- }
+webex.spaces.setOnSyncingSpacesStatusChangedListener( CompletionHandler { result->
+    if(result.isSuccessful){
+        //result.data gives the sync status
+        if(result.data){
+        // result.data will be true if Spaces Sync is InProgress
+        }
+        else{
+        // result.data will be false if Spaces Sync is completed
+        }
+    }
+}
 ```
 <img width="888" alt="syncing flow" src="https://user-images.githubusercontent.com/111949686/222084566-454ed2ff-17f6-40d5-b7e8-a5644f61aad7.png">
 
