@@ -42,8 +42,9 @@ webex.SpaceClient.onSyncingSpacesStatusChanged = { isSpacesSyncInProgress in
     // isSpacesSyncInProgress will be false if Spaces Sync is completed
  }
 ```
+<img width="888" alt="syncing flow" src="https://user-images.githubusercontent.com/111949686/222084566-454ed2ff-17f6-40d5-b7e8-a5644f61aad7.png">
 
-![Syncing Space Flow](../../Desktop/syncing%20flow.png)
+
 
 ## Get Message
 API to get a message object by corresponding message ID. ```messageId``` represents the ID of a message
