@@ -382,3 +382,21 @@ The following API can be used to check the user's calling type, in this case, We
         // Indicates Webex Calling is supported for signed in user
     }
 ```
+
+
+## Get the user ID or user details
+The below API can be used to get user details. The id value present in the user object is a barebone GUID. You cannot directly use this id to make calls to [webexapis.com](webexapis.com). You'll need to call `Webex.base64Encode(type: ResourceType, resource: String, handler: CompletionHandler<String>)` to get a base64 encoded resource, which can then be used to make calls to any public-facing API
+```kotlin
+// To get logged-in user details
+personClient?.getMe() { result ->
+    val person = result.data
+    person?.let { 
+        // it.id returns a GUID value and must be base64 encoded to make any public-facing API call
+        val guid = it.id
+        // convert to base64 encoded value
+        webex.base64Encode(ResourceType.Memberships, guid) { encodeResult ->
+            val personId = encodeResult.data
+        }
+    }
+}
+```
