@@ -7,21 +7,21 @@ These APIs let the user play around with the system camera of the device. Users 
 This API lets the user enable, disable or auto-enable the camera torch of the phone. This API only works with the rear camera of the device.
 
 <ul>
-<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/torch.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/torch.gif">
 </ul>
 
 ## 2. setCameraFlashMode(mode: FlashMode)
 This API lets the user enable, disable or auto-enable the camera flash of the phone and will be triggered at the time of `takePhoto()` API.
 
 <ul>
-<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/flash_takephoto.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/flash_takephoto.gif">
 </ul>
 
 ## 3. setVideoZoomFactor(factor: Float)
 This lets the user zoom in or out depending upon the device's capability.
 
 <ul>
-<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/zoom.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/zoom.gif">
 </ul>
 
 ## 4. getCameraExposureDuration(): CameraExposureDuration
@@ -40,14 +40,14 @@ This API lets the user to focus the camera at a particular point.
 This API takes in exposure duration and exposure ISO value to custom adjust the exposure. Exposure duration determines the amount of time your film is exposed to light when taking a photograph. ISO is your camera's sensitivity to light as it pertains to either film or a digital sensor. A lower ISO value means less sensitivity to light, while a higher ISO means more sensitivity.
 
 <ul>
-<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/customexposure.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/customexposure.gif">
 </ul>
 
 ## 9. setCameraAutoExposure(targetBias: Float)
 This API takes in Target bias to auto-adjust the exposure. Target bias is set to make a scene brighter, move the camera, and exposure will keep adjusting to keep that level of enhanced brightness.
 
 <ul>
-<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/autoexposure.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/autoexposure.gif">
 </ul>
 
 ## 10. takePhoto()
@@ -56,7 +56,7 @@ This API lets you click the photo of the local view. The result is obtained as D
 `fun onPhotoCaptured(imageData: ByteArray?)`
 
 <ul>
-<img src="https://github.com/webex/webex-android-sdk-example/blob/SNAPSHOT/3.3.0/images/flash_takephoto.gif">
+<img src="https://github.com/webex/webex-android-sdk-example/blob/master/images/takephoto.gif">
 </ul>
 
 ***
