@@ -35,6 +35,8 @@
 ### Screen Sharing
 * [Screen Sharing](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing)
 * [Screen Sharing Set View](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing-Set-View)
+* [Screen Sharing Optimization](https://github.com/webex/webex-android-sdk/wiki/ScreenSharing-Optimization)
+
 
 ### Meeting Enhancements
 * [Scheduled Calendar Meetings](https://github.com/webex/webex-android-sdk/wiki/Scheduled-Calendar-Meetings)
