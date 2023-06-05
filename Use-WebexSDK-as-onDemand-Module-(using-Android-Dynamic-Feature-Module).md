@@ -11,10 +11,10 @@ The Cisco Webex Android SDK makes it easy to integrate and secure messaging, mee
 ### SDK Variants
 - Calling SDK: WebexSDK-Wxc
   * Supports only WebexCalling feature
-  * It does not support CUCM calling or Space calling
+  * It does not support CUCM calling.
 - Meeting SDK : WebexSDK-Meeting
   * This SDK supports Messaging and Meeting features
-  It does not support CUCM Calling or Webex Calling
+  It does not support CUCM Calling and Webex Calling
 
 All the SDKs are independent of each other. Developers can use either one of them to fulfil their use case.
 ## Prerequisites
