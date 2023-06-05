@@ -45,6 +45,8 @@
 * [Breakout Sessions](https://github.com/webex/webex-android-sdk/wiki/Breakout-Sessions)
 * [Unified Space Meetings](https://github.com/webex/webex-android-sdk/wiki/Unified-Space-Meetings)
 
+### Advanced Calling Features
+* [Noise Removal for Incoming PSTN Calls](https://github.com/webex/webex-android-sdk/wiki/Noise-Removal-for-Incoming-PSTN-Calls)
+
 ### Others
 * [Use WebexSDK as onDemand Module](https://github.com/webex/webex-android-sdk/wiki/Use-WebexSDK-as-onDemand-Module-(using-Android-Dynamic-Feature-Module))
-* [Noise Removal for Incoming PSTN Calls](https://github.com/webex/webex-android-sdk/wiki/Noise-Removal-for-Incoming-PSTN-Calls)
