@@ -1,5 +1,3 @@
-# Create Android's Dynamic Feature Module with WebexSDK
-
 ## Introduction
 ### What is Dynamic Feature module?
 Google Play’s app serving model uses Android App Bundles to generate and serve optimized APKs for each user’s device configuration, so users download only the code and resources they need to run your app. Play Feature Delivery uses advanced capabilities of app bundles, allowing certain features of your app to be delivered conditionally or downloaded on demand.To do that, first we need to separate these features from your base app into feature modules.
