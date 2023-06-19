@@ -2,7 +2,7 @@
 
 Webex Calling is a cloud-based phone system offered as part of Webex by Cisco that enables users to make and receive calls. With the new webex mobile SDK it is now possible to add calling capabilities to your own app. 
 
-This feature is available in SDK version 3.8.0 as a beta release for limited audience.
+This feature is available in SDK version 3.9.1 onwards.
 
 ## License requirements
 A Webex Calling Professional license is required for using webex calling features in the mobile SDK. Please contact sales at https://pricing.webex.com/in/en/ or our support team at https://developer.webex.com/support for more information.
@@ -12,7 +12,7 @@ Make sure you meet the following prerequisites before using the SDK calling feat
 * Register an app in the Developer Portal as described in the following [link](https://github.com/webex/webex-android-sdk/wiki/App-Registration-for-Mobile-SDK-3.x).
 * Follow the steps to integrate the SDK into your Android app as described in the following [link](https://github.com/webex/webex-android-sdk/wiki/Integrating-SDK-with-App).
 * For Webex Mobile SDK initialization and OAuth-based login configuration, refer to the first example in this [link](https://github.com/webex/webex-android-sdk/wiki/Basic-Usage). 
-* Incoming calls for Webex Calling are handled using APNS (Apple Push Notification Service) for iOS and FCM (Firebase Cloud Messaging) for Android. The APNS .p8 file and/or FCM server key from Firebase console, as well as the app ID, and the key ID (iOS only) need to be shared with the Webex developer support team so that the app can be provisioned on the backend.
+* Incoming calls for Webex Calling are delivered through webhook for mobile apps with SDK integrations. Org admin can create a [firehose webhook](https://developer.webex.com/docs/api/guides/webhooks#the-firehose-webhook) with resource as "telephony_push" and event as "updated". Once a webhook payload is received in customer's backend server it should be extracted and passed on to the mobile app for further processing. Contents that needs to be passed to mobile app is detailed in further section. Normally these are delivered from customer's backend server to their mobile app integrating SDK through APNS(Apple Push Notification Service) or FCM (Firebase Cloud Messaging)
 
 ## Basic usage guide
 
@@ -202,43 +202,40 @@ To end a call, `call.hangup` can be used. A call must be connected before it can
 
 ## Incoming call handling
 
-Webex calling for incoming calls is designed to be delivered using APNS or FCM push channels on mobile devices (iOS and Android respectively). This enables the app to retrieve incoming calls when the app is in the foreground, background, or killed state. The following diagram gives an overview on how incoming call notifications are delivered:
-<img width="1325" alt="wxc_incoming_call" src="https://user-images.githubusercontent.com/119413473/214503794-f9a5aea4-1f6c-4f9a-8afb-0d5e471c9567.png">
+Webex calling for incoming calls is designed to be delivered for SDK integrations through webhook. By registering a webhook, developer can specify a `targetUrl` of their server backend that can receive and dispatch required payload to mobile apps. Typically, APNS or FCM push channels are used to deliver the payload. This enables the app to retrieve incoming calls when the app is in the foreground, background, or killed state. 
+The following diagram gives an overview on how incoming call notifications are delivered:
+![Webex Calling Incoming call overview](https://github.com/webex/webex-android-sdk-example/raw/master/images/wxc_incoming_call.png)
 
-As shown in above diagram, an application needs to use the APIs provided by SDK to set push tokens, process push messages, and receive call notification.
 
+Below are the steps that outline how to get a Webex calling payload through webhook through developer's backend. ANPS or FCM push channel is assumed for illustration.
+* Org admin creates a [firehose webhook](https://developer.webex.com/docs/api/guides/webhooks#the-firehose-webhook) using below once.
+```json
+    {
+    "name": "Webex Calling XYZ Firehose",
+    "targetUrl": "https://example.com/message-events", // Server url of backend server that can receive the webhook notification
+    "resource": "telephony_push",
+    "event": "updated"
+    }
+```
+* After successful login into mobile app that integrates SDK, application would send the Person Id and APNS or FCM token to their backend server and store it. Person Id would be required to look up a webex user when backend gets a webhook notification and push tokens is used to dispatch push notification. `getMe()` returns data that has personId. 
+```kotlin
+    webex.people.getMe() { result ->
+        val person = result.data
+        person?.let {
+            // Person id
+            val personId = it.encodedId
+        }
+    }
+```
 **NOTE:** To setup Firebase Cloud Messaging for your Android app refer to the following [link](https://firebase.google.com/docs/cloud-messaging/android/client).
 
-1. On successful login or whenever application receives new device token, device token needs to be set using `webex.phone.setPushTokens` API.
-    ```kotlin
-        FirebaseMessaging.getInstance().token
-                .addOnCompleteListener(object : OnCompleteListener<String?> {
-                    override fun onComplete(task: Task<String?>) {
-                        if (!task.isSuccessful) {
-                            Log.w(tag, "Fetching FCM registration token failed", task.exception)
-                            return
-                        }
-                        // Get new FCM registration token
-                        val token: String? = task.result
-                        FirebaseInstallations.getInstance().id.addOnCompleteListener(object : OnCompleteListener<String?> {
-                            override fun onComplete(task: Task<String?>) {
-                                if (!task.isSuccessful) {
-                                    Log.w(tag, "Fetching FCM registration id failed", task.exception)
-                                    return
-                                }
-                                val id = task.result
-                                if(!id.isNullOrEmpty() && !token.isNullOrEmpty()){
-                                    // SDK API
-                                    // Package name of application, FirebaseInstallation Id and device token is sent as params
-                                    webex.phone.setPushTokens(packagename, id, token)
-                                }
-                            }
-                        })
-                    }
-                })
-    ```
+* When backend server would get a webhook notification which is a json payload for incoming call. Root level key in json payload would have resource as "telephony_push". Server would retrieve the tokens for the user for whom this call is to be notified using "actorId" field at root level of json. Server should extract the json under data->apnsPayload and data->fcmPayload and dispatch apnsPayload to iOS devices and fcmPayload to android devices if any. Payload should not be altered. For APNS a voip notification can be sent.
 
-2. The Webex incoming call payload is of type data message with custom keys. These are delivered to the `FirebaseMessagingService` class `onMessageReceived` function implemented by the application. Once the message is received it needs to be set towards SDK for processing. The application needs to check if the webex SDK is initialized and authorization is successful, and also set an incoming call listener before processing the message.
+* Once the application receives the FCM or APNS payload, It should be passed to the SDK API. Further steps are detailed below.
+
+
+
+1. The Webex incoming call payload is of type data message with custom keys. These are delivered to the `FirebaseMessagingService` class `onMessageReceived` function implemented by the application. Once the message is received it needs to be set towards SDK for processing. The application needs to check if the webex SDK is initialized and authorization is successful, and also set an incoming call listener before processing the message.
     ```kotlin
         val authorised = webex.authenticator?.isAuthorized()
         if (authorised == true) { // SDK is initialized and authorized
@@ -263,11 +260,13 @@ As shown in above diagram, an application needs to use the APIs provided by SDK 
 
         private fun processPushMessageInternal(msg :String, handler: CompletionHandler<PushNotificationResult>) {
             // SDK API
-            webex.phone.setIncomingCallListener(object : Phone.IncomingCallListener {
-                override fun onIncomingCall(call: Call?) {
-                    // Using this call object, call can be answered 
-                }
-            })
+            if(!notRegistered){
+                webex.phone.setIncomingCallListener(object : Phone.IncomingCallListener {
+                    override fun onIncomingCall(call: Call?) {
+                        // Using this call object, call can be answered 
+                    }
+                })
+            }
 
             // SDK API to process push message
             webex.phone.processPushNotification(msg) {
@@ -306,17 +305,8 @@ As shown in above diagram, an application needs to use the APIs provided by SDK 
     ```
 ### Incoming call push events
 
-The following push events are sent from the Webex Calling Server. The type of message is denoted in the `type` field of the payload:
-1. `NewCall` - Indicates a new incoming call 
-2. `CallUpd` - Possible values for `reason`:
-    a. `call_answered_alt_location` - Call was answered on another location by a user.
-    b. `abandoned` -  Call was terminated by the caller.
-    c. `ring_no_answer` - Call was redirected to service like Voice messaging.
-3. `Dereg` - Possible values for `reason`:
-    a. `DeviceTokenLimitExceeded` - Indicates that maximum count of Push registrations has been reached and the oldest device registration belonging to this device is removed.
-    b. `RegistrationFailed` - Indicates a Push registration failure.
-4. `MWI` - Indicates a voicemail update.
-5. `RngSplsh` - Indicates an incoming call is being redirected because modes like DND is set.
+"telephony_push" events from webhook is for `NewCall` type notifications which signifies a new incoming call for a particular user.
+
 
 You can set  a Call observer to get certain call state changes.
 ```kotlin
@@ -332,17 +322,22 @@ You can set  a Call observer to get certain call state changes.
         override fun onRinging(call: Call?) {
             // Indicates call is placed and is in ringing state
         }
+
+        override fun onInfoChanged(call: Call?) {
+            // Indicates call info is updated
+            // call.getExternalTrackingId() can be used here to retrieve tracking id.
+        }
     })
 ```
 A few key events are:
 1. `onRinging` : Indicates that a call is placed and the remote participant's device is in the ringing state. An application can play a ring tone here.
 2. `onConnected` : Indicates that a call is successfully established. If a ring tone was playing, the application can stop it with this event. An application can show an appropriate in-call UI.
 3. `onDisconnected` : Indicates call is disconnected. The CallDisconnectedEvent event param has a `call` object of the disconnected call. This event is also notified if the call is answered on a different device by the same user or by a different user belonging to same hunt group. In such cases, if the incoming call notification is shown by the application then it needs to be dismissed.
+4. `onInfoChanged` : Indicates call details or object id updated. 
 
 
 Incoming call sequence diagram:
-
-<img width="549" alt="fcm_sequence_diagram" src="https://user-images.githubusercontent.com/119413473/214503969-80856148-0cf2-4dfe-90d4-1bac69787edd.png">
+![Incoming call sequence diagram](https://github.com/webex/webex-android-sdk-example/raw/master/images/fcm_sequence_diagram.png)
 
 ## Phone services sign in/sign out APIs
 Applications can sign out of only Webex calling phone services to stop receiving and making calls while users are still able to use other functionality such as messaging and meeting.
@@ -382,21 +377,8 @@ The following API can be used to check the user's calling type, in this case, We
         // Indicates Webex Calling is supported for signed in user
     }
 ```
-
-
-## Get the user ID or user details
-The below API can be used to get user details. The id value present in the user object is a barebone GUID. You cannot directly use this id to make calls to [webexapis.com](webexapis.com). You'll need to call `Webex.base64Encode(type: ResourceType, resource: String, handler: CompletionHandler<String>)` to get a base64 encoded resource, which can then be used to make calls to any public-facing API
+## Get External tracking Id
+To log and track metrics application can use below API to retrieve a tracking Id. Please note this is only available after `onInfoChanged` callback in CallObserver is notified.
 ```kotlin
-// To get logged-in user details
-personClient?.getMe() { result ->
-    val person = result.data
-    person?.let { 
-        // it.id returns a GUID value and must be base64 encoded to make any public-facing API call
-        val guid = it.id
-        // convert to base64 encoded value
-        webex.base64Encode(ResourceType.Memberships, guid) { encodeResult ->
-            val personId = encodeResult.data
-        }
-    }
-}
+    call.getExternalTrackingId()
 ```
