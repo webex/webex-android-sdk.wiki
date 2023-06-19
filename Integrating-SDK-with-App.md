@@ -28,6 +28,10 @@
       ```
         implementation files('libs/WebexSDK-Meeting.aar')
       ```
+    - For WebexCalling SDK
+      ```
+        implementation files('libs/WebexSDK-Wxc.aar')
+      ```
 ### Option 2
 
    1. Add the following repository to your top-level `build.gradle` file:
