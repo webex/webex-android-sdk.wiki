@@ -143,6 +143,22 @@ Now lets visualize the dependency graph
 <img src="https://github.com/webex/webex-android-sdk-example/raw/master/images/dynamicDep.png" width="60%" height="60%">
 </ul>
 
+### Base module : AndroidManifest.xml
+In order to **enable WebexSDK to collect logs** in the SD card at the directory "/sdcard/Android/data/<application.id>/cache/logs", the base module should define a file provider for the SDK in its manifest. It is important to note that, as per the bundling rules, dynamic module providers are not visible to the base module during compile time.
+```xml
+    <application>
+        ....
+       <provider
+            android:name="com.ciscowebex.androidsdk.utils.WebexSdkFileProvider"
+            android:authorities="${applicationId}.library.file.provider"
+            tools:node="remove">
+        </provider>
+        ....
+    </application>
+```
+**NOTE**: The above entry in base module is required to resolve manifest merge issue for base module, as the ```WebexSdkFileProvider``` is part of WebexSDK lib. Adding the corresponding provider to base module will help compiler to add the entry for runtime. Please ignore Android studio error while adding above snippet. While make/build of project, manifest merger will resolve the conflict.
+
+
 ## Step 3: Implement the Dynamic Feature Module
 
 ### Request an on demand module
