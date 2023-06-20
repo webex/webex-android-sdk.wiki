@@ -10,6 +10,7 @@
 
 ### FedRAMP Support
 * [Android SDK FedRAMP Environment](https://github.com/webex/webex-android-sdk/wiki/Android-SDK---FedRAMP-Environment)
+* [Migration guide for 3.9.0 and onwards](https://github.com/webex/webex-android-sdk/wiki/Migration-Guide-to-Support-FedRAMP-Mode-from-3.9.0v-Onwards)
 
 ### Messaging Support
 * [Messaging Guide](https://github.com/webex/webex-android-sdk/wiki/Messaging-APIs)
