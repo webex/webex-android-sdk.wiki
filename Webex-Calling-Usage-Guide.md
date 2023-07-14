@@ -216,7 +216,8 @@ Below are the steps that outline how to get a Webex calling payload through webh
     "name": "Webex Calling XYZ Firehose",
     "targetUrl": "https://example.com/message-events", // Server url of backend server that can receive the webhook notification
     "resource": "telephony_push",
-    "event": "updated"
+    "event": "updated",
+    "ownedBy" : "org"
     }
 ```
 * After successful login into mobile app that integrates SDK, application would send the Person Id and APNS or FCM token to their backend server and store it. Person Id would be required to look up a webex user when backend gets a webhook notification and push tokens is used to dispatch push notification. `getMe()` returns data that has personId. 
