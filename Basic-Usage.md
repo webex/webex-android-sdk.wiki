@@ -155,6 +155,7 @@ Here are some examples of how to use the Android SDK in your app.
         })
     })
     ```
+**NOTE:** The ```dialPhoneNumber``` API is available from v3.9.2 onwards
 
 6. Receive a call:
 
