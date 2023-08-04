@@ -89,10 +89,21 @@ For example :
     }
     ```
 
-7. Once you're successfully connected, You can start making calls as usual using either a PSTN number or a sip uri using the regular `webex.phone.dial()` api e.g:
+7. Once you're successfully connected, You can start making calls using either a PSTN number or a sip uri. Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. e.g:
     ```kotlin 
     val mediaOption = MediaOption.audioOnly()
-    webex.phone.dial("+1800123456", mediaOption, CompletionHandler { result ->
+    webex.phone.dialPhoneNumber("+1800123456", mediaOption, CompletionHandler { result ->
+        if (result.isSuccessful) {
+            // Call started successfully, result.data gives you a Call object
+        } else {
+            // Call failed, result.error gives you the error code. The error code will be an instance of WebexError.ErrorCode
+        }
+    })
+    ```
+
+    ```kotlin 
+    val mediaOption = MediaOption.audioOnly()
+    webex.phone.dial("goodfellas@example.com", mediaOption, CompletionHandler { result ->
         if (result.isSuccessful) {
             // Call started successfully, result.data gives you a Call object
         } else {
