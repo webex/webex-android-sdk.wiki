@@ -124,6 +124,19 @@ Here are some examples of how to use the Android SDK in your app.
 
 5. Make an outgoing call:
 
+    Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. If you use `webex.phone.dialPhoneNumber()`to dial anything other than phone numbers, you will get a call failure with **INVALID_API_ERROR**. e.g:
+
+    ```kotlin 
+        val mediaOption = MediaOption.audioOnly()
+        webex.phone.dialPhoneNumber("+1800123456", mediaOption, CompletionHandler { result ->
+            if (result.isSuccessful) {
+                // Call started successfully, result.data gives you a Call object
+            } else {
+                // Call failed, result.error gives you the error code. The error code will be an instance of WebexError.ErrorCode
+            }
+        })
+    ```
+
     ```kotlin
     webex.phone.dial("person@example.com", MediaOption.audioVideo(local, remote), CompletionHandler {
         val call = it.data
