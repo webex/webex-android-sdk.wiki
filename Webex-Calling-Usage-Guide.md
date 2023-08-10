@@ -101,16 +101,7 @@ Typically, an application displays a dial pad UI to capture the phone number ent
         }
     })
 ```
- ```kotlin 
-    val mediaOption = MediaOption.audioOnly()
-    webex.phone.dial("taxi_driver@example.com", mediaOption, CompletionHandler { result ->
-        if (result.isSuccessful) {
-            // Call started successfully, result.data gives you a Call object
-        } else {
-            // Call failed, result.error gives you the error code. The error code will be an instance of WebexError.ErrorCode
-        }
-    })
-```
+
 **NOTE:** The ```dialPhoneNumber``` API is available from v3.9.2 onwards
 
 ### 4. Mute or unmute a call
