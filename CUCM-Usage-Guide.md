@@ -101,16 +101,6 @@ For example :
     })
     ```
 
-    ```kotlin 
-    val mediaOption = MediaOption.audioOnly()
-    webex.phone.dial("goodfellas@example.com", mediaOption, CompletionHandler { result ->
-        if (result.isSuccessful) {
-            // Call started successfully, result.data gives you a Call object
-        } else {
-            // Call failed, result.error gives you the error code. The error code will be an instance of WebexError.ErrorCode
-        }
-    })
-    ```
 **NOTE:** The ```dialPhoneNumber``` API is available from v3.9.2 onwards
 
 8. Once you have an instance of a CUCM call object, you can perform actions like transfer or merge with another call. But before that, you need first hold the current ongoing call and then associate the call with a new call. The `Call` interface provides method `holdCall` and `startAssociatedCall` for holding the current call and for associating with a new call respectively.
