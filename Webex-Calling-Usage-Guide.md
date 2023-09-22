@@ -101,6 +101,7 @@ Typically, an application displays a dial pad UI to capture the phone number ent
         }
     })
 ```
+**NOTE:** The ```dialPhoneNumber``` API is available from v3.9.2 onwards
 
 ### 4. Mute or unmute a call
 To mute a call:
