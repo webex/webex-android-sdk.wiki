@@ -46,6 +46,7 @@
 * [Real Time Transcription](https://github.com/webex/webex-android-sdk/wiki/Real-Time-Transcription)
 * [Breakout Sessions](https://github.com/webex/webex-android-sdk/wiki/Breakout-Sessions)
 * [Unified Space Meetings](https://github.com/webex/webex-android-sdk/wiki/Unified-Space-Meetings)
+* [Closed Captions](https://github.com/webex/webex-android-sdk/wiki/Closed-Captions)
 
 ### Person APIs
 * [Presence Status](https://github.com/webex/webex-android-sdk/wiki/Presence-Status)
@@ -53,7 +54,6 @@
 ### Advanced Calling Features
 * [Noise Removal for Incoming PSTN Calls](https://github.com/webex/webex-android-sdk/wiki/Noise-Removal-for-Incoming-PSTN-Calls)
 * [Video enabled in Control Hub](https://github.com/webex/webex-android-sdk/wiki/Video-Enabled-in-Control-Hub)
-* [Closed Captions](https://github.com/webex/webex-android-sdk/wiki/Closed-Captions)
 
 ### Others
 * [Use WebexSDK as onDemand Module](https://github.com/webex/webex-android-sdk/wiki/Use-WebexSDK-as-onDemand-Module-(using-Android-Dynamic-Feature-Module))
