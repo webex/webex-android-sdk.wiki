@@ -38,7 +38,6 @@
 * [Screen Sharing Set View](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing-Set-View)
 * [Screen Sharing Optimization](https://github.com/webex/webex-android-sdk/wiki/Screen-Sharing-Optimization)
 
-
 ### Meeting Enhancements
 * [Scheduled Calendar Meetings](https://github.com/webex/webex-android-sdk/wiki/Scheduled-Calendar-Meetings)
 * [Wait in Lobby](https://github.com/webex/webex-android-sdk/wiki/Wait-in-Lobby)
@@ -48,9 +47,13 @@
 * [Breakout Sessions](https://github.com/webex/webex-android-sdk/wiki/Breakout-Sessions)
 * [Unified Space Meetings](https://github.com/webex/webex-android-sdk/wiki/Unified-Space-Meetings)
 
+### Person APIs
+* [Presence Status](https://github.com/webex/webex-android-sdk/wiki/Presence-Status)
+
 ### Advanced Calling Features
 * [Noise Removal for Incoming PSTN Calls](https://github.com/webex/webex-android-sdk/wiki/Noise-Removal-for-Incoming-PSTN-Calls)
 * [Video enabled in Control Hub](https://github.com/webex/webex-android-sdk/wiki/Video-Enabled-in-Control-Hub)
+* [Closed Captions](https://github.com/webex/webex-android-sdk/wiki/Closed-Captions)
 
 ### Others
 * [Use WebexSDK as onDemand Module](https://github.com/webex/webex-android-sdk/wiki/Use-WebexSDK-as-onDemand-Module-(using-Android-Dynamic-Feature-Module))
