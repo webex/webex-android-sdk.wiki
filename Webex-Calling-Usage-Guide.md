@@ -152,6 +152,8 @@ To add a participant to a call
     newCall?.mergeCalls(oldCall.getCallId())
 ```
 
+**NOTE:** Adding a participant is also supported when already 2 calls are active. This enables the user to add a participant to one of the call while other call in the queue is in hold state.
+
 ### 7. Assisted transfers
 
 Suppose there is an ongoing call between user A and user B. User A wants to connect with user C and transfer the call so that user B and user C remain in the call while user A drops from the call after call gets connected. This type of transfer is called an assisted transfer. Initiate an assisted transfer using the same `call?.startAssociatedCall` APIs.
@@ -176,6 +178,8 @@ Suppose there is an ongoing call between user A and user B. User A wants to conn
     // Transfer call
     oldCall?.transferCall(newCall.getCallId())
 ```
+
+**NOTE:** Assisted transfer is also supported when already 2 calls are active. This enables the user to consult transfer one of the calls and resume the other call in queue.
 
 ### 8. Direct transfers
 There is also an option to blindly transfer a call to another participant without the call being established with new participant. This type of transfer is called a direct transfer. The application needs to capture the new number from the user and call the direct transfer API.
@@ -339,7 +343,22 @@ A few key events are:
 
 
 Incoming call sequence diagram:
+
 <img width="694" alt="fcm_sequence_diagram" src="https://github.com/webex/webex-android-sdk/assets/103034411/564de7d6-5a9c-498c-a895-a60692f73db9">
+
+## Limit on number of Incoming Calls
+
+Mobile SDK supports a maximum of 2 incoming calls. 3rd incoming call is ignored/silently dimissed. At any moment only one call can be in resumed state. 
+Typical flow in the application for 2 incoming calls is as follows:
+* Application gets an incoming call notification
+* Notification is shown to the user and user accepts the call
+* Application gets another incoming call notification
+* Notification of the new call is shown to the user
+* If user accepts the new call, existing call is put on hold and new call is answered. 
+  * Calls can be switched between hold and resume state as needed. 
+  * Calls can also be hungup using their respective call object.
+  * Application needs to handle the events notified by individual `CallObserver` and update UI accordingly
+* If user rejects the new call, new call is rejected and existing call continues to remains active
 
 ## Phone services sign in/sign out APIs
 Applications can sign out of only Webex calling phone services to stop receiving and making calls while users are still able to use other functionality such as messaging and meeting.
