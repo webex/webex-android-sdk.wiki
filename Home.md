@@ -45,7 +45,6 @@
 * [Virtual Background](https://github.com/webex/webex-android-sdk/wiki/Virtual-Background)
 * [Real Time Transcription](https://github.com/webex/webex-android-sdk/wiki/Real-Time-Transcription)
 * [Breakout Sessions](https://github.com/webex/webex-android-sdk/wiki/Breakout-Sessions)
-* [Unified Space Meetings](https://github.com/webex/webex-android-sdk/wiki/Unified-Space-Meetings)
 * [Closed Captions](https://github.com/webex/webex-android-sdk/wiki/Closed-Captions)
 
 ### Person APIs
