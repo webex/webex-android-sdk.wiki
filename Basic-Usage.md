@@ -543,3 +543,11 @@ Here are some examples of how to use the Android SDK in your app.
     ```kotlin
     webex.setLogLevel(logLevel: LogLevel)
     ```
+
+36. Get the supported product mode capabilities for the current user
+    ```kotlin
+    var capability = webex.people.getProductCapability()
+    var hasCalling = capability.isCallingSupported()
+    var hasMessaging = capability.isMessagingSupported()
+    var hasMeeting = capability.isMeetingSupported()
+    ```
