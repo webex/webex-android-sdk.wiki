@@ -189,7 +189,7 @@ call.reclaimHost("123456", CompletionHandler { result ->
  A participant can be made host using below API. Only a host can make another participant host. Participant Id can be obtained from `CallMembership` object.
 
  ```kotlin
-call.assignModerator("participantId", CompletionHandler { result ->
+call.makeHost("participantId", CompletionHandler { result ->
     if (result.isSuccessful) {
         // Success. Do necessary handling
     } else {
@@ -204,7 +204,7 @@ A participant can be invited to the meeting using below API. Only a host can inv
 
 
 ```kotlin
-call.addGuest("user@email.com", CompletionHandler { result ->
+call.inviteParticipant("user@email.com", CompletionHandler { result ->
         if (result.isSuccessful) {
             // Success. Do necessary handling
         } else {
@@ -215,4 +215,4 @@ call.addGuest("user@email.com", CompletionHandler { result ->
 
 ## Webex assistant and more
 
-Once you have migrated to this new meetings experience, features like real time transcription, closed captions, etc can be used. Please refer to the [Real Time Transcription](https://github.com/webex/webex-android-sdk/wiki/Real-Time-Transcription) and [Closed Captions](https://github.com/webex/webex-android-sdk/wiki/Closed-Captions) documents for more details.
+Once you have migrated to this new meetings experience, features like real time transcription, closed captions, etc can be used. Please refer to the [Real Time Transcription](Real-time-transcription.md) and [Closed Captions](Closed-captions.md) documents for more details.
