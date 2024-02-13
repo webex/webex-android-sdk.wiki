@@ -4,7 +4,7 @@ In Webex, meetings can be broadly classified into Webex Meetings and Space Meeti
 
 Goal of improved meetings in a space is to provide a single meeting experience which is a superset of Webex Meeting and Space Meetings. Meeting experience would be same regardless of how the meeting is joined or where it is scheduled from.
 
-**Note:** This new behavior change would be applicable from upcoming January 2024, 3.11.0 release onwards.
+**Note:** This new behavior change would be applicable from upcoming February 2024, 3.11.0 release onwards.
 
 # New key behavior changes in space meetings
 
