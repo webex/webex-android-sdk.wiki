@@ -211,7 +211,7 @@ Here are some examples of how to use the Android SDK in your app.
         }
     });
     ```
-**NOTE:** Creating an instant meeting by dialling into a space is deprecated. A meeting can be created using meetings endpoint and that meeting can be joined in SDK client using meeting link or meeting id.
+**NOTE:** Creating an instant meeting by dialing into a space is deprecated. A meeting can be created using the meetings endpoint and can be joined in SDK client using the meeting link or meeting ID.
 
 8. Screen sharing:
 
