@@ -20,7 +20,7 @@
 * [Webex Calling Usage Guide](https://github.com/webex/webex-android-sdk/wiki/Webex-Calling-Usage-Guide)
 
 ### Meeting APIs
-* [Migration to Unified Space Meetings](https://github.com/webex/webex-android-sdk/wiki/Migration-to-Unified-Space-Meetings)
+* [Migration to improved meetings associated with a space](https://github.com/webex/webex-android-sdk/wiki/Migration-to-improved-meetings-associated-with-a-space)
 * [Group Call](https://github.com/webex/webex-android-sdk/wiki/Group-Call)
 * [Composite Stream Video Layouts](https://github.com/webex/webex-android-sdk/wiki/Composite-Stream-Video-Layouts)
 * [Set Audio Output Mode](https://github.com/webex/webex-android-sdk/wiki/Set-Audio-Output-Mode)
