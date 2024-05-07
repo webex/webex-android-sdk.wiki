@@ -92,8 +92,29 @@ Here are some examples of how to use the Android SDK in your app.
         }
     })
     ```
+4. Extend the WebexAuthDelegate interface to receive all authentication-related event callbacks.
 
-4. Create a new Cisco Webex space, add users to the space, and send a message:
+    ```kotlin
+    interface WebexAuthDelegate {
+        /**
+        * This will notify when user is logged out and re login is required
+        */
+        fun onReLoginRequired() {}
+    }
+    ```
+    Example usage:
+    ```kotlin
+    class SomeClass : WebexAuthDelegate {
+        ...
+        override onReLoginRequired() {
+            // Handle signout and perform any cleanup if required.
+        }
+        ...
+    }
+    ```
+
+
+5. Create a new Cisco Webex space, add users to the space, and send a message:
 
     ```kotlin
     // Create a Cisco Webex space:
@@ -122,9 +143,9 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-5. Make an outgoing call:
+6. Make an outgoing call:
 
-    Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, spaces, meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. If you use `webex.phone.dialPhoneNumber()`to dial anything other than phone numbers, you will get a call failure with **INVALID_API_ERROR**. e.g:
+    Use the `webex.phone.dialPhoneNumber()` api to dial phone numbers. Incase of meeting links, meeting ids, spaces(only 1:1 spaces), meeting numbers, sip uris and email addresses, you can use the regular `webex.phone.dial()` api. If you use `webex.phone.dialPhoneNumber()`to dial anything other than phone numbers, you will get a call failure with **INVALID_API_ERROR**. e.g:
 
     ```kotlin 
         val mediaOption = MediaOption.audioOnly()
@@ -157,7 +178,7 @@ Here are some examples of how to use the Android SDK in your app.
     ```
 **NOTE:** The ```dialPhoneNumber``` API is available from v3.9.2 onwards
 
-6. Receive a call:
+7. Receive a call:
 
     ```kotlin
     webex.phone.setIncomingCallListener(object : Phone.IncomingCallListener {
@@ -171,7 +192,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-7. Make a space call:
+8. Make a space call:
 
     ```kotlin
     webex.phone().dial(spaceId, MediaOption.audioVideoSharing(Pair(localView,remoteView), screenShareView), CompletionHandler { result ->
@@ -213,7 +234,7 @@ Here are some examples of how to use the Android SDK in your app.
     ```
 **NOTE:** Creating an instant meeting by dialing into a space is deprecated. A meeting can be created using the meetings endpoint and can be joined in SDK client using the meeting link or meeting ID.
 
-8. Screen sharing:
+9. Screen sharing:
 
     ```kotlin
     webex.phone.dial("spaceId", MediaOption.audioVideoSharing(Pair(localView, remoteView), screenShareView), CompletionHandler {
@@ -246,7 +267,7 @@ Here are some examples of how to use the Android SDK in your app.
         }
     })
     ```
-9.  Start/stop sharing screen:
+10.  Start/stop sharing screen:
 
     ```kotlin
     call.startSharing(CompletionHandler {
@@ -261,7 +282,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-10. Post a message
+11. Post a message
 
     ```kotlin
     webex.messages.post(targetId, Message.draft(Message.Text.markdown("**Hello**", null, null)).addAttachments(localFile), CompletionHandler { result ->
@@ -274,7 +295,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-11. Post a threaded message
+12. Post a threaded message
 
     ```kotlin
     webex.messages.post(targetId, Message.draft(Message.Text.markdown("**Hello**", null, null))
@@ -290,7 +311,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-12. Set MessageObserver to receive messaging events
+13. Set MessageObserver to receive messaging events
     ```kotlin
     webex.messages.setMessageObserver(object : MessageObserver {
         override fun onEvent(event: MessageObserver.MessageEvent) {
@@ -315,7 +336,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-13. Send Read Receipts
+14. Send Read Receipts
 
     ```kotlin
      //Mark all existing messages in space as read
@@ -334,7 +355,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-14. Get read status of a space
+15. Get read status of a space
 
     ```kotlin
     webex.spaces.getWithReadStatus(spaceId, CompletionHandler { result ->
@@ -346,7 +367,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-15. Set MembershipObserver to receive Membership events
+16. Set MembershipObserver to receive Membership events
 
     ```kotlin
     webex.memberships.setMembershipObserver(object : MembershipObserver {
@@ -373,7 +394,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-16. Set SpaceObserver to receive Space events
+17. Set SpaceObserver to receive Space events
 
     ```kotlin
     webex.spaces.setSpaceObserver(object : SpaceObserver {
@@ -400,7 +421,7 @@ Here are some examples of how to use the Android SDK in your app.
     })
     ```
 
-17. Get space meeting details
+18. Get space meeting details
 
     ```kotlin
     webex.spaces().getMeeting(spaceId, new CompletionHandler<SpaceMeeting>() {
@@ -414,7 +435,7 @@ Here are some examples of how to use the Android SDK in your app.
     });
     ```
 
-18. Get read status of a space
+19. Get read status of a space
 
     ```kotlin
     webex.spaces().getWithReadStatus(spaceId, new CompletionHandler<SpaceReadStatus>() {
@@ -428,20 +449,20 @@ Here are some examples of how to use the Android SDK in your app.
     });
     ```
 
-19. Join password-protected meetings
+20. Join password-protected meetings
 
     ```kotlin
     mediaOption.setModerator(isModerator: Boolean)
     mediaOption.setPin(pin: String)
     ```
 
-20. Change the composite video layout during a call
+21. Change the composite video layout during a call
 
     ```kotlin
     activeCall.setCompositedVideoLayout(layout: MediaOption.CompositedVideoLayout)
     ```
 
-21. Specify how the remote video adjusts its content to be rendered in a view
+22. Specify how the remote video adjusts its content to be rendered in a view
 
     ```kotlin
     activeCall.setRemoteVideoRenderMode(mode);
@@ -458,22 +479,22 @@ Here are some examples of how to use the Android SDK in your app.
         }
     })
     ```
-22. Change the max sending fps for video
+23. Change the max sending fps for video
 
     ```kotlin
     webex.phone.setAdvancedSetting(AdvancedSetting.VideoMaxTxFPS(value: Int) as AdvancedSetting<*>)
     ```
-23. Enable(disable) android.hardware.camera2
+24. Enable(disable) android.hardware.camera2
 
     ```kotlin
     webex.phone.setAdvancedSetting(AdvancedSetting.VideoEnableCamera2(value: Boolean) as AdvancedSetting<*>)
     ```
-24. Whether the app can continue video streaming when the app is in background
+25. Whether the app can continue video streaming when the app is in background
 
     ```kotlin
     webex.phone.enableBackgroundStream(enable: Boolean)
     ```
-25. Get a list of spaces that have an ongoing call
+26. Get a list of spaces that have an ongoing call
 
     ```kotlin
     webex.spaces.listWithActiveCalls(CompletionHandler { result ->
@@ -484,38 +505,38 @@ Here are some examples of how to use the Android SDK in your app.
         }
     })
     ```
-26. Check if the message mentioned everyone in space
+27. Check if the message mentioned everyone in space
 
     ```kotlin
     message.isAllMentioned()
     ```
-27. Get all people mentioned in the message
+28. Get all people mentioned in the message
 
     ```kotlin
     message.getMentions()
     ```
-28. Change the max capture fps when screen sharing
+29. Change the max capture fps when screen sharing
 
     ```kotlin
     webex.phone.setAdvancedSetting(AdvancedSetting.ShareMaxCaptureFPS(value: Int) as AdvancedSetting<*>)
     ```
-29. Switch the audio play output mode during a call
+30. Switch the audio play output mode during a call
 
     ```kotlin
     activeCall.switchAudioOutput(mode: Call.AudioOutputMode);
     ```
 
-30. Enable/Disable Background Noise Removal(BNR)
+31. Enable/Disable Background Noise Removal(BNR)
 
     ```kotlin
     webex.phone.enableAudioBNR(enable: Boolean)
     ```
-31. Set Background Noise Removal(BNR) mode
+32. Set Background Noise Removal(BNR) mode
 
     ```kotlin
     webex.phone.setAudioBNRMode(mode: Phone.AudioBRNMode)
     ```
-32. Edit a message
+33. Edit a message
 
     ```kotlin
     webex.messages.edit(originalMessage, messageText, mentions, CompletionHandler { result ->
@@ -527,25 +548,25 @@ Here are some examples of how to use the Android SDK in your app.
         }
     })
     ```
-33. Enable/Disable background connection
+34. Enable/Disable background connection
 
     ```kotlin
     webex.phone.enableBackgroundConnection(enable: Boolean)
     ```
 
-34. Enable/Disable console logging
+35. Enable/Disable console logging
 
     ```kotlin
     webex.enableConsoleLogger(enable: Boolean)
     ```
 
-35. Set log level of logging
+36. Set log level of logging
 
     ```kotlin
     webex.setLogLevel(logLevel: LogLevel)
     ```
 
-36. Get the supported product mode capabilities for the current user
+37. Get the supported product mode capabilities for the current user
     ```kotlin
     var capability = webex.people.getProductCapability()
     var hasCalling = capability.isCallingSupported()
