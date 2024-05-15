@@ -301,7 +301,7 @@ Below are the steps that outline how to get a Webex calling payload through webh
 
 4. An incoming call can be declined using `reject` API.
     ```kotlin
-        call.reject { result ->
+        call?.reject { result ->
             if (result.isSuccessful) {
                 // rejectCall successful
             } else {
@@ -331,7 +331,7 @@ You can set  a Call observer to get certain call state changes.
 
         override fun onInfoChanged(call: Call?) {
             // Indicates call info is updated
-            // call.getExternalTrackingId() can be used here to retrieve tracking id.
+            // call?.getExternalTrackingId() can be used here to retrieve tracking id.
         }
     })
 ```
@@ -401,5 +401,5 @@ The following API can be used to check the user's calling type, in this case, We
 ## Get External tracking Id
 To log and track metrics application can use below API to retrieve a tracking Id. Please note this is only available after `onInfoChanged` callback in CallObserver is notified.
 ```kotlin
-    call.getExternalTrackingId()
+    call?.getExternalTrackingId()
 ```
