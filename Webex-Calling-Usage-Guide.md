@@ -34,8 +34,8 @@ To be able to make and receive calls, the phone services needs to be ready. Once
             super.onUCLoggedIn()
         }
 
-        override fun onUCLoginFailed() {
-            super.onUCLoginFailed()
+        override fun onUCLoginFailed(failureReason: UCLoginFailureReason) {
+            super.onUCLoginFailed(failureReason)
         }
 
         override fun onUCSSOLoginFailed(failureReason: UCSSOFailureReason) {
