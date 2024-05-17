@@ -51,7 +51,7 @@ val ccInfo = call?.getClosedCaptionsInfo()
 ### 6. Setting spoken language
 In instances that demand a change in the spoken language, ```setCurrentSpokenLanguage()``` API can be used. However, it's crucial to note that spoken language can only be changed by the host, to ensure controlled communication flow.
 ```kotlin
-callObj.setSpokenLanguage(languageItem.code ) {
+call.setSpokenLanguage(languageItem.code ) {
     if (it.isSuccessful) {
         // spoken language changed successfully
     }
@@ -61,7 +61,7 @@ callObj.setSpokenLanguage(languageItem.code ) {
 ### 7. Setting translation language
 This API is used to change the language of closed captions. This is the language in which the text is notified to the application
 ```kotlin
-callObj.setTranslationLanguage(languageItem.code ) {
+call.setTranslationLanguage(languageItem.code ) {
     if (it.isSuccessful) {
         // translation language changed successfully
     }
