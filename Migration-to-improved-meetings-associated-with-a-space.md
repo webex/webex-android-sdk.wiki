@@ -185,7 +185,7 @@ call.reclaimHost("123456", CompletionHandler { result ->
 
 ## Make another participant host
 
- A participant can be made host using below API. Only a host can make another participant host  or co-host. Participant Id can be obtained from `CallMembership` object.
+ A participant can be made host using below API. Only a host or co-host can make another participant host. Participant Id can be obtained from `CallMembership` object.
 
  ```kotlin
 call.makeHost("participantId", CompletionHandler { result ->
