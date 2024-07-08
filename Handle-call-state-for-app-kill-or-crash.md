@@ -5,7 +5,7 @@ If not handled properly, and there is an ongoing call in progress, then certain 
 ## 1. When an android application crashes.
 
 Using a global exception handler for your application, you can detect when there is a crash and perform any required cleanup.
-In our [Kitchen Sink sample application](https://github.com/webex/webex-android-sdk-example), we have created a custom class named [GlobalExceptionHandler](https://sqbu-github.cisco.com/WebexApps/webex-apps/blob/main/products/sdk-android/kitchenSink/src/main/java/com/ciscowebex/androidsdk/kitchensink/utils/GlobalExceptionHandler.kt) which does the same. 
+In our [Kitchen Sink sample application](https://github.com/webex/webex-android-sdk-example), we have created a custom class named [GlobalExceptionHandler](https://github.com/webex/webex-android-sdk-example/blob/master/app/src/main/java/com/ciscowebex/androidsdk/kitchensink/utils/GlobalExceptionHandler.kt) which does the same. 
 The GlobalExceptionHandler class extends the [Thread.UncaughtExceptionHandler](https://developer.android.com/reference/java/lang/Thread.UncaughtExceptionHandler) interface. This interface has a method `uncaughtException(Thread t, Throwable e)`, which is triggered when the application throws any uncaught exception. You can set this exception handler by calling the `Thread.setDefaultUncaughtExceptionHandler` method of the `Thread` class.
 
 The GlobalExceptionHandler will catch any uncaught exception and check if there is any ongoing call. If found, then the call will be terminated. This means that for 1-1 calls, the call will end for both parties and for meetings, the call will end from the user's side and the user will leave the meeting, but the meeting won't end.
@@ -27,7 +27,7 @@ override fun onDisconnected(call: Call?, event: CallObserver.CallDisconnectedEve
 }
 ```
 
-Check the [GlobalExceptionHandler](https://sqbu-github.cisco.com/WebexApps/webex-apps/blob/main/products/sdk-android/kitchenSink/src/main/java/com/ciscowebex/androidsdk/kitchensink/utils/GlobalExceptionHandler.kt) class for the implementation.
+Check the [GlobalExceptionHandler](https://github.com/webex/webex-android-sdk-example/blob/master/app/src/main/java/com/ciscowebex/androidsdk/kitchensink/utils/GlobalExceptionHandler.kt) class for the implementation.
 You can also set the exception handler before `onConnected` event, by putting it inside the `CallObserver.onStartRinging` event and inside the `Call.onIncomingCall` callbacks, as discussed in the next section.
 
 ## 2. When an android application is killed.
@@ -44,7 +44,7 @@ b. For outgoing call, start the service inside the `CallObserver.onStartRinging(
 
 You can stop the service when the call is disconnected i.e. inside the `CallObserver.onDisconnected(event: CallDisconnectedEvent?)` event.
 
-### NOTE: You might need to maintain a list of call objects for the above purpose. You can checkout the [CallObjectStorage](app/src/main/java/com/ciscowebex/androidsdk/kitchensink/utils/CallObjectStorage.kt) class in the Kitchen Sink example repository to see how that can be done. 
+### NOTE: You might need to maintain a list of call objects for the above purpose. You can checkout the [CallObjectStorage](https://github.com/webex/webex-android-sdk-example/blob/master/app/src/main/java/com/ciscowebex/androidsdk/kitchensink/utils/CallObjectStorage.kt) class in the Kitchen Sink example repository to see how that can be done. 
 
 Once you have the active call object inside the `onTaskRemoved` method, you can perform the end call option by calling either one of the below mentioned APIs.
 
