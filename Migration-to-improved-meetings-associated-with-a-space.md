@@ -3,8 +3,7 @@
 In Webex, meetings can be broadly classified into Webex Meetings and Space Meetings. Set of features available in each of these meeting types are different. As a result meeting experience differs.
 
 Goal of improved meetings in a space is to provide a single meeting experience which is a superset of Webex Meeting and Space Meetings. Meeting experience would be same regardless of how the meeting is joined or where it is scheduled from.
-
-**Note:** This new behavior change would be applicable from upcoming February 2024, 3.11.0 release onwards.
+**Note:** This new behavior change would be applicable from 3.11.0 release onwards.
 
 # New key behavior changes in space meetings
 
@@ -22,7 +21,7 @@ Goal of improved meetings in a space is to provide a single meeting experience w
 
 Earlier a group space-id could be passed as an input string to create an instant meeting in the space. This is no longer supported. Error `CANNOT_START_INSTANT_MEETING(-7015)`  will be thrown for such cases.
 
-SDK clients can only join or start an already created meeting. `webex.phone.dial` API only accepts a `meeting number`, `sip uri of the meeting` or a `meeting url`.
+SDK clients can only join or start an already created meeting. `webex.phone.dial` API only accepts a `meeting number`, `sip uri of the meeting` or a `meeting url`. SDK clients can also move meetings to this device if the meeting is already joined on another device by setting CompanionMode parameter to `MoveMeeting` in the dial API.
 
 eg:
 
@@ -109,28 +108,28 @@ If the user is not part of the space where the meeting is created then the user 
 webex.phone.dial(input, option, CompletionHandler { result ->
     if (result.isSuccessful) {
         // Success. Do necessary handling
-        } else {
-            result.error?.let { error ->
-                when(error.errorCode){
-                    WebexError.ErrorCode.HOST_PIN_OR_MEETING_PASSWORD_REQUIRED.code -> {
-                        // Prompt user for password. Use MediaOption param in dial API for providing password
-                    }
-                    WebexError.ErrorCode.INVALID_PASSWORD.code -> {
-                         // Prompt user for password. Use MediaOption param in dial API for providing password
-                    }
-                    WebexError.ErrorCode.CAPTCHA_REQUIRED.code -> {
-                         // Prompt user to enter password, captcha. Use MediaOption param in dial API for providing password, captcha value entered by user and captcha id. Captcha ID, Image URL, Audio URL are part of the error data which is Phone.Captcha sent with this error.
-                    }
-                    WebexError.ErrorCode.INVALID_PASSWORD_WITH_CAPTCHA.code -> {
-                         // Prompt user to enter password, captcha. Use MediaOption param in dial API for providing password, captcha value entered by user and captcha id. Captcha ID, Image URL, Audio URL are part of the error data which is Phone.Captcha sent with this error.
-                    }
-                    else -> {
-                        
-                    }
+    } else {
+        result.error?.let { error ->
+            when (error.errorCode) {
+                WebexError.ErrorCode.HOST_PIN_OR_MEETING_PASSWORD_REQUIRED.code -> {
+                    // Prompt user for password. Use MediaOption param in dial API for providing password
+                }
+                WebexError.ErrorCode.INVALID_PASSWORD.code -> {
+                    // Prompt user for password. Use MediaOption param in dial API for providing password
+                }
+                WebexError.ErrorCode.CAPTCHA_REQUIRED.code -> {
+                    // Prompt user to enter password, captcha. Use MediaOption param in dial API for providing password, captcha value entered by user and captcha id. Captcha ID, Image URL, Audio URL are part of the error data which is Phone.Captcha sent with this error.
+                }
+                WebexError.ErrorCode.INVALID_PASSWORD_WITH_CAPTCHA.code -> {
+                    // Prompt user to enter password, captcha. Use MediaOption param in dial API for providing password, captcha value entered by user and captcha id. Captcha ID, Image URL, Audio URL are part of the error data which is Phone.Captcha sent with this error.
+                }
+                else -> {
 
                 }
-            } ?: run {
-                
+
+            }
+        } ?: run {
+
         }
     }
 })
@@ -186,7 +185,7 @@ call.reclaimHost("123456", CompletionHandler { result ->
 
 ## Make another participant host
 
- A participant can be made host using below API. Only a host or co-host can make another participant host. Participant Id can be obtained from `CallMembership` object.
+ A participant can be made host using below API. Only a host can make another participant host  or co-host. Participant Id can be obtained from `CallMembership` object.
 
  ```kotlin
 call.makeHost("participantId", CompletionHandler { result ->
@@ -205,14 +204,32 @@ A participant can be invited to the meeting using below API. Only a host can inv
 
 ```kotlin
 call.inviteParticipant("user@email.com", CompletionHandler { result ->
+    if (result.isSuccessful) {
+        // Success. Do necessary handling
+    } else {
+        // Handle error
+    }
+})
+```
+
+## Move Meeting
+We can also transfer the meeting to this device if the meeting is already joined on another device by setting the CompanionMode parameter in the MediaOption to `MoveMeeting`. The default value for the CompanionMode is `None`. The feature toggle "mobile-move-meeting-enabled" must be enabled for users to utilize the move meeting feature. The meeting must be on a converged site to use the move meeting feature.
+```kotlin
+val meeting = webex.calendarMeeting.getMeetingById(meetingId)
+val isMoveMeetingPossible = meeting.isOngoingMeeting && webex.calendarMeeting.isMoveMeetingSupported(meeting.calendarMeeting.id)
+if(isMoveMeetingPossible) {
+    val option: MediaOption = MediaOption.audioOnly()
+    option.setCompanionMode(CompanionMode.MoveMeeting)
+    webex.phone.dial(meeting.calendarMeeting.meetingLink, option, CompletionHandler { result ->
         if (result.isSuccessful) {
             // Success. Do necessary handling
         } else {
             // Handle error
         }
     })
+}
 ```
 
 ## Webex assistant and more
 
-Once you have migrated to this new meetings experience, features like real time transcription, closed captions, etc can be used. Please refer to the [Real Time Transcription](Real-time-transcription.md) and [Closed Captions](Closed-captions.md) documents for more details.
+Once you have migrated to this new meetings experience, features like real time transcription, closed captions, etc can be used. Please refer to the [Real Time Transcription](https://github.com/webex/webex-android-sdk/wiki/Real-Time-Transcription) and [Closed Captions](https://github.com/webex/webex-android-sdk/wiki/Closed-Captions) documents for more details.
