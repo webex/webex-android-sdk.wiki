@@ -38,7 +38,7 @@ Here is an outline of the primary APIs available in the Webex Mobile SDK for tro
   - noActiveCall: No active call for the user
   - internalError: Internal error
 
-### `startRecordingAudioDump(Context, CompletionHandler<RecordAudioDumpResult>)`
+### `startRecordingAudioDump(Context,CompletionHandler<RecordAudioDumpResult>)`
 
 - **Description**: Start recording the audio dump for an ongoing call or meeting.
 - **Context**: Context to get the path from filesystem to store the audio dump files.
