@@ -6,6 +6,7 @@
 * [App Registration for Mobile SDK 3.x](https://github.com/webex/webex-android-sdk/wiki/App-Registration-for-Mobile-SDK-3.x)
 * [Android SDK 3.x Library Size and Sample Application Size](https://github.com/webex/webex-android-sdk/wiki/Android-SDK-3.x-Library-Size-and-Sample-Application-Size)
 * [Capturing Logs from App](https://github.com/webex/webex-android-sdk/wiki/Capturing-Logs-From-App)
+* [Troubleshooting Audio on Mobile SDK](https://github.com/webex/webex-android-sdk/wiki/Troubleshooting-Audio-on-Mobile-SDK)
 * [ProGuard Settings for Android SDK 3.x](https://github.com/webex/webex-android-sdk/wiki/ProGuard-Settings-for-Android-SDK-3.x)
 
 ### FedRAMP Support
