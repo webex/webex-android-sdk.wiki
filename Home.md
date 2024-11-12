@@ -19,6 +19,7 @@
 ### Calling Support
 * [CUCM Usage Guide](https://github.com/webex/webex-android-sdk/wiki/CUCM-Usage-Guide)
 * [Webex Calling Usage Guide](https://github.com/webex/webex-android-sdk/wiki/Webex-Calling-Usage-Guide)
+* [Bandwidth extension support](https://github.com/webex/webex-android-sdk/wiki/Bandwidth-Extension-Support)
 
 ### Meeting APIs
 * [Migration to improved meetings associated with a space](https://github.com/webex/webex-android-sdk/wiki/Migration-to-improved-meetings-associated-with-a-space)
