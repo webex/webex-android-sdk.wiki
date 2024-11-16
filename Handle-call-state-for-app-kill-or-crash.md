@@ -30,17 +30,17 @@ override fun onDisconnected(call: Call?, event: CallObserver.CallDisconnectedEve
 Check the [GlobalExceptionHandler](https://github.com/webex/webex-android-sdk-example/blob/master/app/src/main/java/com/ciscowebex/androidsdk/kitchensink/utils/GlobalExceptionHandler.kt) class for the implementation.
 You can also set the exception handler before `onConnected` event, by putting it inside the `CallObserver.onStartRinging` event and inside the `Call.onIncomingCall` callbacks, as discussed in the next section.
 
-## 2. When an android application is killed.
+## 2. When an android application is removed from Recents.
 
-In order to detect when an android application is removed from the recent tasks list, we can use a foreground service. The most generic way to kill an application, is by pressing the home button, opening the recent tasks list and then swiping up the application which you intend to kill.
+In order to detect when an android application is removed from the recent tasks list, we can use a foreground service. The most generic way to remove an application, is by pressing the home button, opening the recent tasks list and then swiping up the application which you intend to remove.
 
-In cases when an ongoing call is present and the application is killed, then the call doesn't terminate and it needs to be manually ended from the developer side. Since in this case, the app will be removed from memory immediately, so trying to end the call inside the `onDestroy` method of the activity/fragment won't neccessarily mean that the call will end, since the end call is an asynchronous process. So we can make use of a foreground service in this case. You can capture app kill action inside the `onTaskRemoved(rootIntent: Intent?)` method of the service. Here you should check for any ongoing call and end it gracefully.
+In cases when an ongoing call is present and the application is removed, then the call doesn't terminate and it needs to be manually ended from the developer side. Since in this case, the app will be removed from memory immediately, so trying to end the call inside the `onDestroy` method of the activity/fragment won't neccessarily mean that the call will end, since the end call is an asynchronous process. So we can make use of a foreground service in this case. You can capture app removed action inside the `onTaskRemoved(rootIntent: Intent?)` method of the service. Here you should check for any ongoing call and end it gracefully.
 
 Start the foreground service when an incoming or outgoing call takes place. The best place to start the service in both the cases would be:
 a. For incoming call, start the service inside the `Phone.onIncomingCall(call: Call?)` listener, and
 b. For outgoing call, start the service inside the `CallObserver.onStartRinging(call:Call? , ringerType: Call.RingerType)` event.
 
-### NOTE: It is better to start the service when the call is in ringing state instead of the connected state, as it will make sure that the app is killed as soon as the call was dialled and was in the ringing state itself.
+### NOTE: It is better to start the service when the call is in ringing state instead of the connected state, as it will make sure that the app is removed as soon as the call was dialled and was in the ringing state itself.
 
 You can stop the service when the call is disconnected i.e. inside the `CallObserver.onDisconnected(event: CallDisconnectedEvent?)` event.
 
@@ -100,7 +100,7 @@ The foreground service class
             return START_STICKY
         }
 
-        // This is called when the app is killed from recent tasks list.
+        // This is called when the app is removed from recent tasks list.
         override fun onTaskRemoved(rootIntent: Intent?) {
             super.onTaskRemoved(rootIntent)
             val call = getOngoingCall()
