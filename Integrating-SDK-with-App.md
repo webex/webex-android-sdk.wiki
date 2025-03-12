@@ -32,6 +32,10 @@
       ```
         implementation files('libs/WebexSDK-Wxc.aar')
       ```
+    - For Message SDK
+      ```
+        implementation files('libs/WebexSDK-Message.aar')
+      ```
 ### Option 2
 
    1. Add the following repository to your top-level `build.gradle` file:
@@ -49,22 +53,24 @@
        - For Full SDK
          ```
          dependencies {
-             implementation 'com.ciscowebex:webexsdk:3.10.0'
+             implementation 'com.ciscowebex:webexsdk:3.15.0'
          }
          ```
        - For Meeting SDK
          ```
          dependencies {
-         implementation 'com.ciscowebex:webexsdk-meeting:3.10.0'
+         implementation 'com.ciscowebex:webexsdk-meeting:3.15.0'
          }
          ```
        - For WebexCalling SDK
          ```
          dependencies {
-         implementation 'com.ciscowebex:webexsdk-wxc:3.10.0'
+         implementation 'com.ciscowebex:webexsdk-wxc:3.15.0'
          }
          ```
        - For Messaging SDK
+         ```
          dependencies {
-implementation 'com.ciscowebex:webexsdk-message:3.15.0'
-}
+         implementation 'com.ciscowebex:webexsdk-message:3.15.0'
+         }
+         ```
