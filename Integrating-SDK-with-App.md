@@ -64,3 +64,7 @@
          implementation 'com.ciscowebex:webexsdk-wxc:3.10.0'
          }
          ```
+       - For Messaging SDK
+         dependencies {
+implementation 'com.ciscowebex:webexsdk-message:3.15.0'
+}
