@@ -8,6 +8,7 @@
 * [Capturing Logs from App](https://github.com/webex/webex-android-sdk/wiki/Capturing-Logs-From-App)
 * [Troubleshooting Audio on Mobile SDK](https://github.com/webex/webex-android-sdk/wiki/Troubleshooting-Audio-on-Mobile-SDK)
 * [ProGuard Settings for Android SDK 3.x](https://github.com/webex/webex-android-sdk/wiki/ProGuard-Settings-for-Android-SDK-3.x)
+* [Android SDK Behavior Changes and Migration (v3.16+)](https://github.com/webex/webex-android-sdk/wiki/Android-SDK-Behavior-Changes-and-Migration-(v3.16+))
 
 ### FedRAMP Support
 * [Android SDK FedRAMP Environment](https://github.com/webex/webex-android-sdk/wiki/Android-SDK---FedRAMP-Environment)
