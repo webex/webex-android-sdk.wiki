@@ -1,6 +1,6 @@
 To use the SDK, you will need Cisco Webex integration credentials. If you do not already have a Cisco Webex account, visit the [Cisco Webex for Developers portal](https://developer.webex.com/) to create your account and [register an integration](https://developer.webex.com/docs/integrations#registering-your-integration). Your app will need to authenticate users via an [OAuth](https://oauth.net/) grant flow for existing Cisco Webex users or a [JSON Web Token](https://jwt.io/) for guest users without a Cisco Webex account.
 
-See the [Android SDK area](https://developer.webex.com/docs/sdks/android) of the Cisco Webex for Developers site for more information about this SDK.
+See the [Android SDK area](https://developer.webex.com/meeting/docs/sdks/android-sdk-overview) of the Cisco Webex for Developers site for more information about this SDK.
 
 ### Examples
 
@@ -149,7 +149,7 @@ Here are some examples of how to use the Android SDK in your app.
 
     ```kotlin 
         val mediaOption = MediaOption.audioOnly()
-        webex.phone.dialPhoneNumber("+1800123456", mediaOption, CompletionHandler { result ->
+        webex.phone.dialPhoneNumber("+", mediaOption, CompletionHandler { result ->
             if (result.isSuccessful) {
                 // Call started successfully, result.data gives you a Call object
             } else {
