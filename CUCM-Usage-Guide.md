@@ -106,7 +106,15 @@ For example :
 8. Once you have an instance of a CUCM call object, you can perform actions like transfer or merge with another call. But before that, you need first hold the current ongoing call and then associate the call with a new call. The `Call` interface provides method `holdCall` and `startAssociatedCall` for holding the current call and for associating with a new call respectively.
     ```kotlin
     // Hold current ongoing call before associating to another call
-    call?.holdCall(true)
+    call?.holdCall(true, CompletionHandler { result ->
+        if (result.isSuccessful) {
+            // Call hold successful
+        } else {
+            // Call hold failed
+        }
+    })
+
+    // Proceed if hold succeeds
     call?.startAssociatedCall("+1800123457", associationType = CallAssociationType.Transfer, audioCall = true, CompletionHandler { result ->
             if (result.isSuccessful) {
                 // Call association is successful, result.data gives new Call object
@@ -122,8 +130,15 @@ For example :
 9. Merge current call with a new call
     ```kotlin
     // Hold current ongoing call before associating to another call
-    call?.holdCall(true)
-    // start a new call that can be merged later to the previous call
+    call?.holdCall(true, CompletionHandler { result ->
+        if (result.isSuccessful) {
+            // Call hold successful
+        } else {
+            // Call hold failed
+        }
+    })
+
+    // start a new call if hold succeeds, which can be merged later to the previous call
     call?.startAssociatedCall("+1800123457", associationType = CallAssociationType.Merge, audioCall = true, CompletionHandler { result ->
         if (result.isSuccessful) {
             // Call association is successful, result.data gives new Call object
