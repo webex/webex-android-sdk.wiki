@@ -116,11 +116,23 @@ To unmute a call:
 ### 5. Hold or resume a call
 To hold a call:
 ```kotlin
-    call?.holdCall(true) 
+    call?.holdCall(true, CompletionHandler { result ->
+        if (result.isSuccessful) {
+            // Call hold successful
+        } else {
+            // Call hold failed
+        }
+    })
 ```
 To resume a call:
 ```kotlin
-    call?.holdCall(false)
+    call?.holdCall(false, CompletionHandler { result ->
+        if (result.isSuccessful) {
+            // Call hold/resume successful
+        } else {
+            // Call hold/resume failed
+        }
+    })
 ```
 To query the hold status of a call:
 ```kotlin
@@ -132,7 +144,13 @@ To query the hold status of a call:
 To add a participant to a call
 1. Put current active call on hold
 ```kotlin
-    oldCall?.holdCall(true)
+    oldCall?.holdCall(true, CompletionHandler { result ->
+        if (result.isSuccessful) {
+            // Call hold/resume successful
+        } else {
+            // Call hold/resume failed
+        }
+    })
 ```
 2. Start a call with new participant's number that can be merged later. Application needs to show a dial pad and capture the new participant's number.
 ```kotlin
@@ -159,7 +177,13 @@ To add a participant to a call
 Suppose there is an ongoing call between user A and user B. User A wants to connect with user C and transfer the call so that user B and user C remain in the call while user A drops from the call after call gets connected. This type of transfer is called an assisted transfer. Initiate an assisted transfer using the same `call?.startAssociatedCall` APIs.
 1. Put current active call on hold
 ```kotlin
-    oldCall?.holdCall(true)
+    oldCall?.holdCall(true, CompletionHandler { result ->
+        if (result.isSuccessful) {
+            // Call hold/resume successful
+        } else {
+            // Call hold/resume failed
+        }
+    })
 ```
 2. Start a call with new participant's number that can be transferred later. Application needs to show a dial pad and capture the new participant's number.
 ```kotlin
@@ -333,13 +357,18 @@ You can set  a Call observer to get certain call state changes.
             // Indicates call info is updated
             // call?.getExternalTrackingId() can be used here to retrieve tracking id.
         }
+
+        override fun onCallHoldStateChanged(call: Call?, holdResumeInfo: HoldResumeInfo) {
+            // Indicates if the call's hold state has changed
+        }
     })
 ```
 A few key events are:
 1. `onRinging` : Indicates that a call is placed and the remote participant's device is in the ringing state. An application can play a ring tone here.
 2. `onConnected` : Indicates that a call is successfully established. If a ring tone was playing, the application can stop it with this event. An application can show an appropriate in-call UI.
 3. `onDisconnected` : Indicates call is disconnected. The CallDisconnectedEvent event param has a `call` object of the disconnected call. This event is also notified if the call is answered on a different device by the same user or by a different user belonging to same hunt group. In such cases, if the incoming call notification is shown by the application then it needs to be dismissed.
-4. `onInfoChanged` : Indicates call details or object id updated. 
+4. `onInfoChanged` : Indicates call details or object id updated.
+5. `onCallHoldStateChanged`: Indicates that the hold state of the call has changed.
 
 
 Incoming call sequence diagram:
