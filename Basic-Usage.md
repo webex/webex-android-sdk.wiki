@@ -149,7 +149,7 @@ Here are some examples of how to use the Android SDK in your app.
 
     ```kotlin 
         val mediaOption = MediaOption.audioOnly()
-        webex.phone.dialPhoneNumber("+", mediaOption, CompletionHandler { result ->
+        webex.phone.dialPhoneNumber("+1800123456", mediaOption, CompletionHandler { result ->
             if (result.isSuccessful) {
                 // Call started successfully, result.data gives you a Call object
             } else {
@@ -222,6 +222,9 @@ Here are some examples of how to use the Android SDK in your app.
                     }
 
                     override fun onScheduleChanged(call: Call?) {
+                    }
+   
+                    override fun onCallHoldStateChanged(call: Call?, holdResumeInfo: HoldResumeInfo) {
                     }
                 })
             }
@@ -572,4 +575,34 @@ Here are some examples of how to use the Android SDK in your app.
     var hasCalling = capability.isCallingSupported()
     var hasMessaging = capability.isMessagingSupported()
     var hasMeeting = capability.isMeetingSupported()
+    ```
+
+38. Call history
+
+    The SDK provides call history functionality to retrieve, manage, and monitor call records from One-to-One direct calls.
+
+    1. Get call history records
+    ```kotlin
+    // Returns a collection of CallHistoryRecord objects containing
+    val callHistoryItems = webex.phone.getCallHistory()
+    ```
+
+    2. Remove call history records
+    ```kotlin
+    // Removes specific call history records using their unique identifiers
+    // Use the record IDs obtained from getCallHistory() or event callbacks
+    webex.phone.removeCallHistoryRecords(recordIds: List<String>)
+    ```
+    3. Register for call history events
+    ```kotlin
+     webex.phone.setOnCallHistoryEventListener { result ->
+         if (result.isSuccessful) {
+             val event =  result.data
+             when (event) {
+                 is CallHistoryEvent.SyncCompleted -> { /* Call history synchronization completed */ }
+                 is CallHistoryEvent.Removed -> { /* Call history records removed successfully. use event.data */ }
+                 is CallHistoryEvent.RemoveFailed -> { /* Call history record removal failed */ }
+             }
+         }
+     } 
     ```
