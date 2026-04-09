@@ -62,3 +62,4 @@
 ### Others
 * [Use WebexSDK as onDemand Module](https://github.com/webex/webex-android-sdk/wiki/Use-WebexSDK-as-onDemand-Module-(using-Android-Dynamic-Feature-Module))
 * [Handle call state for app kill/crash](https://github.com/webex/webex-android-sdk/wiki/Handle-call-state-for-app-kill-or-crash)
+* [SDK Diagnostics Log Upload](https://github.com/webex/webex-android-sdk/wiki/SDK-Diagnostics-Log-Upload)
