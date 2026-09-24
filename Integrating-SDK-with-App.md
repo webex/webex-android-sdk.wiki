@@ -8,6 +8,8 @@
 
 ## Integration
 
+> **Maven repository URL migration:** The Android SDK Maven repository URL has changed from `devhub.cisco.com` to `arti.anon.devhub-cloud.cisco.com`. Update your project-level Gradle configuration before performing a clean build or resolving SDK versions. SDK dependency coordinates remain unchanged. If your organization uses repository allowlists or network proxies, allow the new domain.
+
 ### Option 1
 1. Put AAR file in libs folder of your Android project
 2. Open the project level Gradle file and add the following lines under the repositories tag, which is nested under allprojects.
@@ -43,7 +45,7 @@
         allprojects {
             repositories {
                 maven {
-                    url 'https://devhub.cisco.com/artifactory/webexsdk/'
+                    url 'https://arti.anon.devhub-cloud.cisco.com/artifactory/webexsdk/'
                 }
             }
         }
@@ -53,24 +55,24 @@
        - For Full SDK
          ```
          dependencies {
-             implementation 'com.ciscowebex:webexsdk:3.15.0'
+             implementation 'com.ciscowebex:webexsdk:3.17.0'
          }
          ```
        - For Meeting SDK
          ```
          dependencies {
-         implementation 'com.ciscowebex:webexsdk-meeting:3.15.0'
+         implementation 'com.ciscowebex:webexsdk-meeting:3.17.0'
          }
          ```
        - For WebexCalling SDK
          ```
          dependencies {
-         implementation 'com.ciscowebex:webexsdk-wxc:3.15.0'
+         implementation 'com.ciscowebex:webexsdk-wxc:3.17.0'
          }
          ```
        - For Messaging SDK
          ```
          dependencies {
-         implementation 'com.ciscowebex:webexsdk-message:3.15.0'
+         implementation 'com.ciscowebex:webexsdk-message:3.17.0'
          }
          ```
