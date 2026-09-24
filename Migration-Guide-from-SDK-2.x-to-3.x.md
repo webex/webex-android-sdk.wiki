@@ -30,6 +30,8 @@ The Cisco Webex Android SDK Version 3.0.0 is a major rewrite of version 2.x. It 
 
 ## Integration
 
+> **Maven repository URL migration:** The Android SDK Maven repository URL has changed from `devhub.cisco.com` to `arti.anon.devhub-cloud.cisco.com`. Update your project-level Gradle configuration before performing a clean build or resolving SDK versions. SDK dependency coordinates remain unchanged. If your organization uses repository allowlists or network proxies, allow the new domain.
+
 ### Option 1
 1. Put AAR file in libs folder of your Android project
 2. Open the project level Gradle file and add the following lines under the repositories tag, which is nested under `allprojects`.
@@ -52,7 +54,7 @@ The Cisco Webex Android SDK Version 3.0.0 is a major rewrite of version 2.x. It 
         allprojects {
             repositories {
                 maven {
-                    url 'https://devhub.cisco.com/artifactory/webexsdk/'
+                    url 'https://arti.anon.devhub-cloud.cisco.com/artifactory/webexsdk/'
                 }
             }
         }
@@ -116,5 +118,4 @@ Here are some examples in Java to transition from Webex SDK v2 to Webex SDK v3:
     ```
 3. `Phone.register()` API is no more required because this happens at the time of login internally. You have to comment/remove this.
 4. `Phone.deregister()` API is no more required. You have to comment/remove this.
-
 
